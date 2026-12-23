@@ -28,4 +28,4 @@ demo=$(sh examples/demo/quickstart.sh config --codex-cli) && codex -s read-only 
 
 Build `B-17` should report that `test_cart_total` expected 42 and got 41. Exit the client and run `sh examples/demo/quickstart.sh down` to clean up.
 
-[Team setup](examples/team/README.md) · [Remote MCP servers](examples/remote.yaml) · [Install and rollback](packaging/README.md) · [Test coverage and limitations](docs/acceptance.md)
+[Team setup](examples/team/README.md) · [Remote MCP servers](examples/remote.yaml) · [Install and rollback](packaging/README.md) · [Contributing](.github/CONTRIBUTING.md)

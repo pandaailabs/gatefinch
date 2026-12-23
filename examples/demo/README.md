@@ -4,7 +4,7 @@
 
 首次使用请从[一张工单的接入指南](quickstart.md)开始。下文提供本机编译、手动配置以及预期答案。需要独立 Gateway 时，可参考[直接接入方式](../../docs/configuration.zh-CN.md#单独使用-gateway)。
 
-已有本地预构建试用包时，按[包内说明](../../packaging/trial.md)启动。制作与自动化验证方法见[验收记录](../../docs/acceptance.md#本地试用包)。
+已有本地预构建试用包时，按[包内说明](../../packaging/trial.md)启动。
 
 ## 在本机运行
 
@@ -95,7 +95,7 @@ python3 tests/onboarding.py --image --codex-cli
 
 第一条使用模拟协议响应。第二条使用真实本机 Docker、预载候选镜像与两份临时项目，校验客户端配置、首查、身份切换、停止上游与恢复。脚本要求 Python 3.11+ 和 Docker 可挂载的临时目录。可用 `--temp-root` 指定该目录，使用 `--archive` 从已验证的本地源码包解压两份副本。省略 `--image` 会从源码构建两份独立项目。`--codex-cli` 通过临时参数接入 Codex app-server 并检查配置文件未生成。改用 `--codex` 可验证持久化 TOML 格式。省略两者时两份都用脚本客户端。只有自动测试需要宿主机 Python。
 
-### 一次性 Compose 验证
+### Compose 测试
 
 ```sh
 python3 tests/compose_demo.py --codex
@@ -103,5 +103,3 @@ python3 tests/compose_demo.py --codex --image gatefinch:0.0.1-rc.14
 ```
 
 第一条从源码构建。第二条用于已加载的 Linux amd64 镜像，需预先拉取同平台的 python:3.12-slim-bookworm。脚本使用唯一项目名，结束时只关闭本次创建的项目。去掉 `--codex` 可以独立验证协议客户端。测试不发起模型对话。
-
-人工作业从已安装 Docker 和 MCP 客户端的机器开始，每人使用新目录独立完成 Compose 启动、客户端注册、首次登录和两步查询。从开始阅读说明计时，记录第一次正确查到工单和第二步查到失败步骤的用时，以及遇到的阻碍。两人的首次正确查询均需在 10 分钟内完成。见[独立验收表](../../docs/acceptance.md)。

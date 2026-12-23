@@ -14,7 +14,7 @@ from http.server import ThreadingHTTPServer
 from pathlib import Path
 from unittest.mock import patch
 
-from eval_fixture import Fixture, record
+from catalog_fixture import Fixture, record
 from oidc_fixture import Team, provider
 from request_metrics import summarize
 from sidecar import Sidecar, eventually

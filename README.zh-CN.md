@@ -28,4 +28,4 @@ demo=$(sh examples/demo/quickstart.sh config --codex-cli) && codex -s read-only 
 
 构建 `B-17` 中的 `test_cart_total` 预期为 42，实际为 41。退出客户端后执行 `sh examples/demo/quickstart.sh down` 清理。
 
-[团队部署](examples/team/README.md) · [配置与热更新](docs/configuration.zh-CN.md) · [安装与回退](packaging/README.md) · [验证范围](docs/acceptance.md)
+[团队部署](examples/team/README.md) · [配置与热更新](docs/configuration.zh-CN.md) · [安装与回退](packaging/README.md) · [参与贡献](.github/CONTRIBUTING.md)

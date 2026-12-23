@@ -20,7 +20,6 @@ SOURCES = [
     "README.md",
     "README.zh-CN.md",
     ".github",
-    "GOAL.md",
     ".gitignore",
     ".gitattributes",
     ".dockerignore",
@@ -305,7 +304,7 @@ def scan(tool, bundle=None):
                     source / name,
                     symlinks=True,
                     ignore=shutil.ignore_patterns(
-                        "__pycache__", "*.pyc", ".ruff_cache", ".DS_Store"
+                        "__pycache__", "*.pyc", ".ruff_cache", ".DS_Store", "experiments"
                     ),
                 )
             else:

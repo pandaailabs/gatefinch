@@ -12,13 +12,9 @@ uv run --no-project --with cryptography python tests/cloud_claims.py
 uv run --no-project --with cryptography python tests/tenant_login.py --output target/rehearsal.json
 ```
 
-第一项 Python 测试在本机签发 ID Token，分别按 Google 和 Entra 的组织规则校验。第二项使用本机模拟的身份提供方、临时 CA 和浏览器替身，运行完整的回环流程。[rc.14 演练记录](experiments/tenant-loopback-rc14.json)中的 `loopback_simulation` 只证明这套流程在本机跑通。它不包含云端登录。输出路径必须是新文件。
-
-[补充演练](experiments/tenant-rejections-rc14.json)使用本机模拟的签发方，真实 Gateway 和候选包内的 Sidecar。两条入口各验证两类拒绝。提供方直接拒绝时没有签发令牌。另一次提供方返回授权码，随后签发使用其他 Realm 地址的 ID Token，Gateway 拒绝登录。测试检查每次签发计数及授权结果，未向云端发送请求。
+第一项 Python 测试在本机签发 ID Token，分别按 Google 和 Entra 的组织规则校验。第二项使用本机模拟的身份提供方、临时 CA 和浏览器替身，运行完整的回环流程。两项测试都不访问云端。输出路径必须是新文件。
 
 ## 在隔离 Linux 环境模拟两种组织登录
-
-[两轮记录](experiments/organization-loopback-rc14.json)来自 Debian 12.15 虚拟机。用 QEMU 运行 [Linux amd64 候选程序](acceptance.md#rc14-linux-候选包回归)，原样使用 Gateway 内置的 Google 和 Entra 签发方规则。网络内只有回环接口。Discovery 使用固定的签发方名称，授权、令牌交换和取公钥走临时的 localhost 服务。测试使用临时 CA、合成账号和浏览器替身。没有接入云端账号、真实租户或第三方登录页面。
 
 原生 Linux 上使用干净的测试目录，按上节准备构建或把两个已核验的候选程序解到 `target/debug`。需要 Python 3.11 以上、cryptography、iproute2、util-linux 和可用的非特权用户命名空间。在项目根目录执行，输出路径需为新文件。
 
@@ -36,18 +32,18 @@ sh tests/organization_loopback.sh entra --output target/entra-loopback.json
 
 ## 本机 Keycloak 浏览器验证
 
-[rc.14 记录](experiments/keycloak-rc14.json)使用 Keycloak 26.8.4、原生架构的 JDK 21 和 Chromium 159。准备未配置的 Keycloak 发行目录和 Chrome 可执行文件。让 `JAVA_HOME` 和 `PATH` 指向同一 JDK。在已构建 Gateway 的项目根目录执行以下命令，三个变量分别为发行目录、浏览器程序和解包后的 Sidecar 程序路径。
+准备未配置的 Keycloak 发行目录、JDK 21 和 Chrome 可执行文件。让 `JAVA_HOME` 和 `PATH` 指向同一 JDK。在已构建 Gateway 的项目根目录执行以下命令，三个变量分别为发行目录、浏览器程序和解包后的 Sidecar 程序路径。
 
 ```sh
 uv run --no-project --python 3.12 --with cryptography --with playwright \
   python -B tests/keycloak_live.py "$KEYCLOAK_HOME" "$CHROME" --sidecar "$SIDECAR"
 ```
 
-脚本复制服务到临时目录，使用两个独立 Realm、临时证书和合成账号跑浏览器登录。它会检查续期、原会话撤权、切换账号、错误 Realm 拒绝以及登录恢复。若输出就绪信息前超过 150 秒，先检查 JDK 架构和 Keycloak 启动情况。首次使用 x86_64 JDK 的失败也保留在记录中。
+脚本复制服务到临时目录，使用两个独立 Realm、临时证书和合成账号跑浏览器登录。它会检查续期、原会话撤权、切换账号、错误 Realm 拒绝以及登录恢复。若输出就绪信息前超过 150 秒，先检查 JDK 架构和 Keycloak 启动情况。
 
 ## 使用真实隔离租户
 
-仅在有授权的测试应用、合成账号和隔离浏览器环境中运行。每次只选一个租户。程序会在本机创建临时权限文件和服务，浏览器与 Gateway 需能访问所选身份提供方。没有可信任的 localhost 证书或应用不接受此类回调时，改按[人工验收流程](acceptance.md#m2-组织登录)使用已注册的隔离 HTTPS 入口。
+仅在有授权的测试应用、合成账号和隔离浏览器环境中运行。每次只选一个租户。程序会在本机创建临时权限文件和服务，浏览器与 Gateway 需能访问所选身份提供方。没有可信任的 localhost 证书或应用不接受此类回调时，请在已注册的隔离 HTTPS 入口手动测试登录、续期和撤权。
 
 1. 按[团队登录配置](../examples/team/README.md)准备测试应用。将 Web 应用回调登记为 `https://localhost:18443/oidc/callback`。若选用其他本机端口，请同步修改下方的端口。脚本在 IPv4 回环地址提供 HTTPS，浏览器需能解析并信任该地址。直接接入和 Sidecar 的原生客户端回调各用一个独立的临时端口。
 2. 在项目外创建私有目录，放置供 localhost 使用的证书链 `server.pem`、仅限测试的对应私钥 `key.pem`、信任根 `ca.pem` 以及 `settings.json`。保护好私钥和配置。此 CA 只用于连接本机代理。Gateway 访问云端提供方时使用系统信任设置。
@@ -85,4 +81,4 @@ uv run --no-project --with cryptography python tests/tenant_login.py \
 - `expiry_wait_seconds` 记录主动等待访问凭据过期的时间。`refresh_and_query_seconds` 分别记录两条路径续期和查询的合计用时，直连还包含确认旧凭据已失效的请求。
 - 两条路径均须在访问凭据过期后续期并继续原会话。撤权后要求目录在 60 秒内更新。核对 4 条拒绝的审计记录及 0 次越权派发，2 次写入超时各只派发一次。停止构建上游期间工单查询应继续成功，替换后两步查询应恢复。
 - `rejected_login_callback` 中 `provider_error` 表示提供方返回错误。值为 `code` 表示 Gateway 收到授权码后拒绝了登录，仍要结合签名测试判断组织校验。如果提供方在回调前拦截、网络故障或浏览器超时，脚本以未完成退出。单独记录发生的阶段，不能把这些情况计作 Gateway 的组织拒绝。
-- 只将提供方、测试编号、阶段、耗时、计数和结论填入[验收记录](acceptance.md)。首次失败单独保留，不能以成功复跑覆盖。不要上传账号标识、登录链接、密钥、浏览器截图或回调报文。
+- 请将报告保留在本地。不要上传账号标识、登录链接、密钥、浏览器截图或回调报文。
