@@ -6,3 +6,6 @@
 .gatefinch-demo/
 __pycache__/
 .ruff_cache/
+
+/GOAL.md
+/docs/experiments/

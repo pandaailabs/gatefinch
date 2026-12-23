@@ -12,7 +12,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from eval_fixture import directory
+from catalog_fixture import directory
 from http_demo import Client, start
 from sidecar import Sidecar, eventually, launch, stop
 from team_routes import remote

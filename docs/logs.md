@@ -34,7 +34,7 @@ Loki 的级别和追踪过滤要求 JSON 行。仅存放在标签或结构化元
 
 ## 设计参考
 
-[连接器选型对比](connectors.md)记录了网关和专用 MCP 的交付方式。日志查询参考 [Grafana MCP](https://github.com/grafana/mcp-grafana) 的查询范围发现和结果预算。Gatefinch 将发现范围限制为管理员配置的服务，保留统一的结构化查询参数。
+日志查询参考 [Grafana MCP](https://github.com/grafana/mcp-grafana) 的查询范围发现和结果预算。Gatefinch 将发现范围限制为管理员配置的服务，保留统一的结构化查询参数。
 
 [OTLP](https://opentelemetry.io/docs/specs/otlp/) 负责遥测数据传输，查询仍须适配存储端。需要异步查询的 [CloudWatch Logs Insights](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_StartQuery.html) 等平台暂未内置。已部署厂商 MCP 的团队可通过[外接服务](../examples/remote.yaml)保留专有查询功能。
 
@@ -53,11 +53,11 @@ python3 tests/log_live.py opensearch /path/to/opensearch/bin/opensearch
 
 [联调脚本](../tests/log_stack.py)从两个配置示例读取字段和别名，使用新启动的三个本地进程、临时目录和合成身份。每个后端都有独立的查询计数器。脚本会撤回并恢复日志查询权限，停止自己启动的 Loki，再切换到新实例。无需提供已有集群的地址或凭据。
 
-在隔离 Linux 环境中以普通用户运行，准备 Python 3.11 或更高版本、PyYAML 和三套全新解压的测试程序。Gateway 与 Sidecar 默认取自 `target/debug`。复测候选程序时，在独立副本中按[Linux 候选包回归](acceptance.md#rc14-linux-候选包回归)放置解包后的两个程序。将下列变量分别设为可执行文件的绝对路径。
+在隔离 Linux 环境中以普通用户运行，准备 Python 3.11 或更高版本、PyYAML 和三套全新解压的测试程序。Gateway 与 Sidecar 默认取自 `target/debug`。将下列变量分别设为可执行文件的绝对路径。
 
 ```sh
 python3 -B tests/log_stack.py --loki "$LOKI" \
   --elasticsearch "$ELASTICSEARCH" --opensearch "$OPENSEARCH"
 ```
 
-运行 `python3 -B tests/check_log_stack.py` 可离线核对[已记录的两轮结果](acceptance.md#rc14-三种日志后端同时接入)。复测带鉴权的托管服务需要独立环境，以上脚本只访问回环地址。
+运行 `python3 -B tests/check_log_stack.py` 可离线检查拒绝请求的审计记录。复测带鉴权的托管服务需要独立环境，以上脚本只访问回环地址。

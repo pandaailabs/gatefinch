@@ -1,4 +1,4 @@
-"""Replay rc.10 first searches before and after a live alias change, without a model."""
+"""Exercise alias updates, revocation and rollback with an isolated catalog."""
 
 import argparse
 import contextlib
@@ -9,13 +9,11 @@ import tempfile
 import time
 from pathlib import Path
 
-from codex_paired_report import report
-from eval_fixture import DOMAINS, record, setup
+from catalog_fixture import DOMAINS, record, setup
 from http_demo import ROOT
-from replay_search import ALIASES
-from search_regression import steps
 from sidecar import eventually
 
+ALIASES = {"errors": ["失败"], "owner": ["维护者"]}
 ADDED = {"errors": "报错", "owner": "维护人"}
 PROBES = {"errors": "故障报错", "owner": "日常维护人"}
 
@@ -25,30 +23,6 @@ def names(call, **query):
     if "name" in reply:
         return [reply["name"]]
     return [item["name"] for item in reply["matches"]][:5]
-
-
-def load(path):
-    rows = [json.loads(line) for line in path.read_text().splitlines()]
-    expected = report(rows, fresh=True)["sidecar"]["first_top5"]
-    sample = [
-        (target, item)
-        for row in rows
-        if row["mode"] == "sidecar" and row["task"]
-        for target, item in steps(row)
-    ]
-    assert all(item is not None for _, item in sample)
-    assert sum(target in item["top5"] for target, item in sample) == expected
-    return sample
-
-
-def measure(call, sample, control=False):
-    ranks = []
-    for target, item in sample:
-        hits = names(call, **item["search"])
-        if control and hits != item["top5"]:
-            raise ValueError("original top five could not be reproduced")
-        ranks.append(hits.index(target) + 1 if target in hits else 0)
-    return ranks
 
 
 def change(config, data, gateway, ready):
@@ -62,14 +36,9 @@ def change(config, data, gateway, ready):
 
 
 def replay(root, stack, gateway, sidecar):
-    samples = {
-        mode: load(ROOT / "docs/experiments" / f"codex-rc10{suffix}.jsonl")
-        for mode, suffix in [("default", ""), ("combined", "-reads")]
-    }
     routes = setup(root, stack, sidecar, action_aliases=ALIASES, gateway_binary=gateway)
     direct = routes["direct"][0]
     call = routes["sidecar"][0]
-    before = {key: measure(call, sample, True) for key, sample in samples.items()}
     config = root / "work.json"
     original = json.loads(config.read_text())
     updated = json.loads(config.read_text())
@@ -82,18 +51,6 @@ def replay(root, stack, gateway, sidecar):
 
     assert not probe()
     elapsed = change(config, updated, gateway, lambda: probe() == ["hosts.owner"])
-    scores = {}
-    for key, sample in samples.items():
-        old, new = before[key], measure(call, sample)
-        pairs = list(zip(old, new, strict=True))
-        scores[key] = {
-            "steps": len(pairs),
-            "top5_before": sum(map(bool, old)),
-            "top5_after": sum(map(bool, new)),
-            "gained": sum(not a and bool(b) for a, b in pairs),
-            "rank_drops": sum(bool(a) and (not b or b > a) for a, b in pairs),
-        }
-        assert not scores[key]["rank_drops"]
     for source, label in DOMAINS.items():
         for action, term in PROBES.items():
             assert names(call, resource=label, action=term) == [f"{source}.{action}"]
@@ -113,16 +70,13 @@ def replay(root, stack, gateway, sidecar):
     assert all(result["error_type"] == "denied" for result in read(target))
     assert names(call, resource="主机", action=PROBES["errors"]) == ["hosts.errors"]
     restored = change(config, original, gateway, lambda: names(call, name=target))
-    for key, sample in samples.items():
-        assert measure(call, sample, True) == before[key]
+    assert not probe()
     return {
-        "mode": "post_hoc_replay_no_model",
+        "mode": "loopback_alias_reload",
         "aliases_added_per_source": ADDED,
-        "recorded_queries": scores,
         "synthetic_action_probes": len(DOMAINS) * len(PROBES),
         "observed_seconds": {"add": elapsed, "revoke": revoked, "restore": restored},
         "denied_after_revocation": ["direct", "sidecar"],
-        "original_top5_restored": True,
     }
 
 

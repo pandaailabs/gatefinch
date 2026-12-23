@@ -73,7 +73,7 @@ Gateway 只有在找到有效登录事务并核对浏览器 Cookie 后，才向�
 | 身份服务报告暂不可用、网络或响应读取失败 | `login_unavailable` | 检查身份服务，稍后重新登录 |
 | 未收到有效回调，包括中途关闭浏览器、缺失事务 Cookie | 180 秒后返回 `login_timeout` | 查看浏览器提示，检查回调地址、Cookie 和回环端口 |
 
-建议配套更新 Gateway 和 Sidecar 至 rc.10。切换时仍在等待的旧请求会收到 identity_changed。登录进行中发起的新业务请求会收到 login_in_progress，不会排队留给新账号执行。详见[会话行为和验证](../../docs/sidecar.md)。
+建议配套更新 Gateway 和 Sidecar。切换时仍在等待的旧请求会收到 identity_changed。登录进行中发起的新业务请求会收到 login_in_progress，不会排队留给新账号执行。详见[会话行为和验证](../../docs/sidecar.md)。
 
 ## 验证范围
 
@@ -99,4 +99,4 @@ uv run --no-project --with cryptography python tests/keyring.py
 uv run --no-project --with cryptography python tests/keyring.py --macos-test-item target/aarch64-apple-darwin/release/gatefinch-sidecar
 ```
 
-[组织登录脚本](../../docs/tenant-test.md)默认使用本机模拟服务。Google Workspace 与 Entra 的真实隔离租户测试仍待完成，见[验收记录](../../docs/acceptance.md)。
+[组织登录脚本](../../docs/tenant-test.md)默认使用本机模拟服务。Google Workspace 与 Entra ID 仅完成本地模拟，尚未用真实租户验证。
