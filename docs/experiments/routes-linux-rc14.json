@@ -1,0 +1,328 @@
+{
+  "mode": "linux_amd64_release_qemu_user_loopback",
+  "model_turns": 0,
+  "version": "0.0.1-rc.14",
+  "environment": {
+    "guest": "Debian 12.15",
+    "machine": "aarch64",
+    "python": "3.11.2",
+    "emulator": "qemu-x86_64 version 7.2.22 (Debian 1:7.2+dfsg-7+deb12u18+b3)"
+  },
+  "inputs": {
+    "source_sha256": "3a061fb68961ff526390bf259d341ca424679e5532bd250f41cb15a9f72ac182",
+    "binary_sha256": {
+      "gatefinch": "0a5aeabb377469857b32a61da43bf4fa4af178694972b9b6a58ea2d28ae26a8a",
+      "gatefinch-sidecar": "48e9f4e333da89173435cdb2e7407524c73f00332e5db91dee417763ab72cc6f"
+    },
+    "image_id": "793dffe2174fea7fa03b2b059185653e70bb2d8b25ce8af8befb6a37bc147785",
+    "manifest_sha256": "ab0e26200986f06d4e5a6aee1987ca08ec63c056bb7b58cc782191ae5aae13c4",
+    "scripts_sha256": {
+      "cancellation": "416a0e82c63f2cd822f1d42fe9b3d57e9ad136ffd33d583d887fd33772d63003",
+      "catalog_recovery": "5225cdb31b471204b928740d84d753dd9e39e5a703417b5b561086c4c3590b0f",
+      "http_demo": "902ca7718f12b770b38906e3e868a7c4f07697547ac51916f9c8e07720cf0817",
+      "identity_metrics": "a36c5e3b52a09dd0198e7d28d0e6a2178a88048f601e92644d89448def3e0fd4",
+      "log_search": "177e755858d7cc24835529410c5642619a1ebd21e215a7ebddc013f60360eca0",
+      "request_metrics": "65946a814f071a70fe8d53ba5dd5753fe65d59fe3d0939a321af66b766402972",
+      "session_recovery": "5cc81eb63c025fbdb094f140ec2d1e0c38810c2b2f506e79468f361336e8ff02",
+      "sidecar": "952c683e6369a5b79546e341e3282637fb72cca2bc371f954a860a1eb1e9ff7d",
+      "team": "80d5f9fa4049c6fac99646ed3e3525ee9feff062ab72fcc3ca5fed66cdb8d0d2",
+      "team_sidecar": "1589a1907fae312b6388652a17d07f5250040d3bf289e0f693fc50df7da5e8e3",
+      "tenant_login": "1394cc03196c755776899c01183d22bd9b6d491a23d77ac4093c0a159fc46059",
+      "timeout_recovery": "95ef32326b9fb72d5135eeb7fc1b90f45a766bad077fb1a2dad599fbde5edfcc",
+      "cloud_claims": "b36da446e8c873739c1447f97faee405fea9dd25fb67a5fee35a1d28ac8ae705"
+    },
+    "archives_sha256": {
+      "gatefinch-0.0.1-rc.14-linux-amd64.tar.gz": "716a63eca8cda316643711311b78b898ef288872b8f06f986d04989687776cc2",
+      "gatefinch-sidecar-0.0.1-rc.14-linux-amd64.tar.gz": "aabd3415fa09f9c0ff4b1fcefa42a3c78b3b920adf168c3cfb841360a3b733bc"
+    },
+    "libraries_sha256": {
+      "libc.so.6": "88070ddfe757b6cfbc03185317c49cae60028f4fca12d17a3fcc2a224ce8712b",
+      "libcrypto.so.3": "aa01e614af634bc7c8b678c9250b5c4f613c61989bacf0a5d6aed6570e7dcabd",
+      "libgcc_s.so.1": "2bd1552c47799ef67e701e81d4383061fd76059868e446e63560f0dd0d5ec14e",
+      "libm.so.6": "a0f8308a939c2ec794ad21a5994f1ae65109834e79ba96ddb2e4415091054fe2",
+      "libssl.so.3": "cab3f5b0a1febd4a80db5319f3bca4a9378c797dc6e5dc8bce36a575eaa77e78",
+      "ld-linux-x86-64.so.2": "d333bf967c0aeddd2acf189144c7adbfc0ebcc75e41a65309c94a6e4d2cf67cd"
+    }
+  },
+  "checks": {
+    "cancellation": [
+      {
+        "path": "direct",
+        "writes": 1,
+        "matching_cancellations": 1,
+        "audit_attempts": 1,
+        "same_source_read_before_ack": true,
+        "other_source_ok": true,
+        "read_before_cancel_ack": true,
+        "cancel_to_read_ms": 108.9
+      },
+      {
+        "path": "sidecar",
+        "writes": 1,
+        "matching_cancellations": 1,
+        "audit_attempts": 1,
+        "same_source_read_before_ack": true,
+        "other_source_ok": true,
+        "read_before_cancel_ack": true,
+        "cancel_to_read_ms": 109.9
+      }
+    ],
+    "catalog_recovery": {
+      "fixture": "local_gateway_no_get_stream",
+      "initial_tools": 61,
+      "after_revocation": 60,
+      "searches_per_burst": 40,
+      "cold": {
+        "list_requests": 2,
+        "json_bytes": 9112,
+        "ms": 562.01
+      },
+      "expired": {
+        "list_requests": 2,
+        "json_bytes": 8918,
+        "ms": 24.06
+      },
+      "reload_and_denial_refresh_seconds": 0.231,
+      "unauthorized_dispatches": 0,
+      "mixed_revision_result": "catalog_unavailable",
+      "recovered_tools": 1,
+      "empty_result_reused": false
+    },
+    "http_demo": [
+      "HTTP demo authentication, identity isolation, hidden tools and live revocation passed"
+    ],
+    "identity_metrics": {
+      "user_logins": {
+        "direct": 2,
+        "sidecar": 2
+      },
+      "unauthenticated_rejections": {
+        "direct": 1,
+        "sidecar": 1
+      },
+      "user_directory_pages": {
+        "direct": 2,
+        "sidecar": 2
+      },
+      "cached_paired_lookups": 2,
+      "user_business": {
+        "requests": 8,
+        "success_pct": 75.0,
+        "identity_mean_pct": 75.0,
+        "by_subject": {
+          "guest": {
+            "ok": 2,
+            "denied": 2
+          },
+          "member": {
+            "ok": 4
+          }
+        },
+        "by_tool": {
+          "tickets.get": {
+            "ok": 4
+          },
+          "tickets.history": {
+            "ok": 2,
+            "denied": 2
+          }
+        },
+        "by_path": {
+          "direct": {
+            "ok": 3,
+            "denied": 1
+          },
+          "sidecar": {
+            "ok": 3,
+            "denied": 1
+          }
+        },
+        "by_stage": {
+          "authorization": {
+            "denied": 2
+          },
+          "tool": {
+            "ok": 6
+          }
+        },
+        "latency_ms": {
+          "p50": 11.52,
+          "p95": 16.49
+        },
+        "timeouts": 0
+      },
+      "upstream_service": {
+        "directory_pages": 1,
+        "business_calls": {
+          "get": 4,
+          "history": 2
+        },
+        "unexpected_credentials": 0
+      }
+    },
+    "log_search": [
+      "Log HTTP fixture passed. Rejected calls sent zero requests, reload and error mapping passed."
+    ],
+    "request_metrics": {
+      "requests": 26,
+      "success_pct": 30.77,
+      "identity_mean_pct": 38.64,
+      "by_subject": {
+        "developer": {
+          "ok": 6,
+          "invalid_arguments": 4,
+          "denied": 2,
+          "tool_error": 4,
+          "rate_limited": 2,
+          "not_found": 2,
+          "upstream_timeout": 2
+        },
+        "guest": {
+          "ok": 2,
+          "denied": 2
+        }
+      },
+      "by_tool": {
+        "builds.get": {
+          "ok": 2,
+          "denied": 2
+        },
+        "extra.slow_write": {
+          "upstream_timeout": 2
+        },
+        "issues.get": {
+          "ok": 6,
+          "invalid_arguments": 4,
+          "denied": 2,
+          "tool_error": 4,
+          "rate_limited": 2,
+          "not_found": 2
+        }
+      },
+      "by_path": {
+        "direct": {
+          "ok": 4,
+          "invalid_arguments": 2,
+          "denied": 2,
+          "tool_error": 2,
+          "rate_limited": 1,
+          "not_found": 1,
+          "upstream_timeout": 1
+        },
+        "sidecar": {
+          "ok": 4,
+          "invalid_arguments": 2,
+          "denied": 2,
+          "tool_error": 2,
+          "rate_limited": 1,
+          "not_found": 1,
+          "upstream_timeout": 1
+        }
+      },
+      "by_stage": {
+        "authorization": {
+          "denied": 2
+        },
+        "tool": {
+          "ok": 8,
+          "invalid_arguments": 4,
+          "denied": 2,
+          "tool_error": 4,
+          "rate_limited": 2,
+          "not_found": 2
+        },
+        "transport": {
+          "upstream_timeout": 2
+        }
+      },
+      "latency_ms": {
+        "p50": 29.39,
+        "p95": 209.54
+      },
+      "timeouts": 2,
+      "corrections": {
+        "unchanged_failed": 2,
+        "changed": 2,
+        "changed_succeeded": 2
+      },
+      "upstream": {
+        "issues.get": 20,
+        "builds.get": 2,
+        "extra.slow_write": 2
+      }
+    },
+    "session_recovery": [
+      "Completed write followed by 401: one write, one rotation for 40 callers, same session",
+      "Old request ended in 0.062 s from switch, 3 actions blocked during browser login",
+      "Late prior-account result suppressed, previous grant revoked, guest write denied"
+    ],
+    "sidecar": [
+      "40 searches, 1 tools/list page, 584 serialized JSON bytes, 590.7 ms total",
+      "Direct and Sidecar workflow, argument correction, switching, revocation and zero unauthorized upstream calls passed",
+      "Third source, paginated discovery, delayed writes (one dispatch per path) and upstream isolation passed"
+    ],
+    "team": [
+      "Discovery, mode separation, browser binding, signature, issuer, audience, nonce and expiry passed",
+      "One-time PKCE code, resource binding, direct ID token rejection, session isolation and revocation passed",
+      "Access expiry, refresh rotation, reuse rejection and explicit session revocation passed"
+    ],
+    "team_sidecar": [
+      "Bound denials and provider errors returned without grant or upstream call",
+      "HTTPS Sidecar PKCE login, 40 concurrent searches, one rotation, same session and two calls passed",
+      "Forced HTTP 401 did not replay the call. The next doctor refreshed once.",
+      "Sidecar live revocation, account switch, grant revocation and guest denial passed"
+    ],
+    "tenant_login": {
+      "measurement": "loopback_simulation",
+      "provider": "loopback",
+      "status": "completed",
+      "stage": "finished",
+      "elapsed_seconds": 20.099,
+      "rejected_login_callback": {
+        "foreign": {
+          "direct": "provider_error",
+          "sidecar": "provider_error"
+        },
+        "wrong_realm": {
+          "direct": "code",
+          "sidecar": "code"
+        }
+      },
+      "unauthenticated_rejections": 2,
+      "member_refresh_same_session": [
+        "direct",
+        "sidecar"
+      ],
+      "revocation_sync_seconds": 0.565,
+      "audited_denials": 4,
+      "unauthorized_dispatches": 0,
+      "one_shot_timeouts": 2,
+      "verified_dispatches": 18,
+      "expiry_wait_seconds": 12.251,
+      "refresh_and_query_seconds": {
+        "direct": 0.007,
+        "sidecar": 0.033
+      }
+    },
+    "timeout_recovery": [
+      "call ok 0.01 s, events at return 2",
+      "events after delayed acknowledgement 2",
+      "run ok 0.05 s, events at return 4",
+      "events after delayed acknowledgement 4"
+    ]
+  },
+  "separate_source_test": {
+    "name": "cloud_claims",
+    "linux_guest": {
+      "exit_code": 1,
+      "reason": "cargo_not_installed",
+      "cases_run": 0
+    },
+    "macos_arm64": {
+      "fixture": "local_signed_tokens",
+      "google_passed": 6,
+      "entra_passed": 6
+    },
+    "real_tenants_tested": 0
+  }
+}

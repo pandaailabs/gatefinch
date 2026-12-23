@@ -1,0 +1,450 @@
+{
+  "measurement": "automated_model_turns",
+  "independent_users": 0,
+  "environment": {
+    "client": "codex-cli 0.177.3",
+    "host": "macOS arm64",
+    "engine": "Docker 20.10.24+dfsg1",
+    "compose": "5.1.1",
+    "guest": "Debian arm64",
+    "gateway": "linux-amd64 (emulated)",
+    "images_cached": true,
+    "model": "Qwen3.5-4B-Q4_K_M",
+    "model_file_sha256": "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4",
+    "server": "llama-server b8960-19821178b",
+    "seed": 7124,
+    "temperature": 0.15,
+    "context": 32768,
+    "reasoning": "off",
+    "inferences_per_question_limit": 9
+  },
+  "inputs_sha256": {
+    "tests/trial_model.py": "da6e2acc49201f392553fc015d1de5a9db77ed779d235ededc398cf46fde6651",
+    "tests/trial_model_client.py": "6a56c78c11e835a64e664dace820fe0d70f578f8939daeab6362ff290c7f2190",
+    "tests/onboarding.py": "c41b5007e61259efc9178d9ceb65cb08b28c38fe66d268df5ac9240a01aed619",
+    "tests/codex_demo.py": "8d5f77090fe36757af6cc34e30dda38189c5d55c19fbadcd2f6da96de5c60b6e",
+    "tests/codex_local_transport.py": "c4d3229e25c21576c657f2362e13bf7e832dc9c8794bde16c7f7f14118a76faa",
+    "tests/codex_discovery.py": "8ed8d9cf900c3fdefe2fc437718f5f205e08bee7b1e15f73b642d66bf6a373b6",
+    "packaging/trial.md": "2d9d94cb5dcda32b4610e48eca9898aaa874843a295ecb9b60ea36fe70dd14e8"
+  },
+  "prior_bundle_sha256": "58cc543b7203160fb5d959fbeb59a5c83b39cf44336a459c3e3d36e5b2e4e40b",
+  "prior_diagnostics": [
+    {
+      "id": "first",
+      "states": [
+        "provider_error"
+      ],
+      "inferences": 0
+    },
+    {
+      "id": "probe",
+      "states": [
+        "provider_error"
+      ],
+      "inferences": 0
+    },
+    {
+      "id": "observed",
+      "states": [
+        "round_limit"
+      ],
+      "inferences": 9
+    },
+    {
+      "id": "baseline",
+      "states": [
+        "round_limit"
+      ],
+      "inferences": 9
+    },
+    {
+      "id": "reason",
+      "states": [
+        "round_limit"
+      ],
+      "inferences": 9
+    },
+    {
+      "id": "classify",
+      "states": [
+        "round_limit"
+      ],
+      "inferences": 9
+    },
+    {
+      "id": "approved",
+      "states": [
+        "completed",
+        "completed",
+        "completed"
+      ],
+      "inferences": 12
+    },
+    {
+      "id": "positive",
+      "states": [
+        "completed",
+        "completed",
+        "completed"
+      ],
+      "inferences": 12
+    }
+  ],
+  "total_inferences": 97,
+  "current_inferences": 37,
+  "control": {
+    "approval_control": true,
+    "audit": [],
+    "client": "codex-cli 0.177.3",
+    "instructions_sha256": "ad2a2316ba0a87d06ffc284c6e337579bda3601f9bc9a05841296f4471d3b4ee",
+    "measurement": "automated_model_turns",
+    "questions_sha256": [
+      "05c9d2fd66e5051f76136f0b34ed6725f392b6061226d341e6e78fa9d0c5b106",
+      "b1effe6dafa6213f483211a4c48fdbad99ee4b2f26a1050afa6b4342a1121bb1",
+      "52328eaba756816258029821b24bde2799fb16d5fbfd49e9990e74512cd2511d"
+    ],
+    "ready_seconds": 6.261,
+    "trial_sha256": "89c9d401b09549ca1695a8944ac6026fb156a054a07f44a6c6cbfc0d4cbc8151",
+    "turns": [
+      {
+        "answer_markers": false,
+        "elapsed_seconds": 20.052,
+        "events": [
+          "client_approval_required",
+          "client_approval_required",
+          "client_approval_required",
+          "client_approval_required",
+          "client_approval_required",
+          "client_approval_required",
+          "client_approval_required",
+          "client_approval_required",
+          "client_approval_required"
+        ],
+        "samples": [
+          [
+            3051,
+            44
+          ],
+          [
+            3139,
+            44
+          ],
+          [
+            3227,
+            44
+          ],
+          [
+            3315,
+            44
+          ],
+          [
+            3403,
+            44
+          ],
+          [
+            3491,
+            44
+          ],
+          [
+            3579,
+            44
+          ],
+          [
+            3667,
+            44
+          ],
+          [
+            3755,
+            44
+          ]
+        ],
+        "seconds": 13.176,
+        "state": "round_limit",
+        "turn": 1,
+        "verified_calls": false
+      }
+    ]
+  },
+  "runs": [
+    {
+      "approval_control": false,
+      "audit": [
+        {
+          "attempts": 1,
+          "event": "issue_read",
+          "turn": 1
+        },
+        {
+          "attempts": 1,
+          "event": "build_read",
+          "turn": 2
+        },
+        {
+          "attempts": 1,
+          "event": "issue_read",
+          "turn": 3
+        },
+        {
+          "attempts": 0,
+          "event": "build_denied",
+          "turn": 3
+        }
+      ],
+      "client": "codex-cli 0.177.3",
+      "instructions_sha256": "ad2a2316ba0a87d06ffc284c6e337579bda3601f9bc9a05841296f4471d3b4ee",
+      "measurement": "automated_model_turns",
+      "questions_sha256": [
+        "05c9d2fd66e5051f76136f0b34ed6725f392b6061226d341e6e78fa9d0c5b106",
+        "b1effe6dafa6213f483211a4c48fdbad99ee4b2f26a1050afa6b4342a1121bb1",
+        "52328eaba756816258029821b24bde2799fb16d5fbfd49e9990e74512cd2511d"
+      ],
+      "ready_seconds": 6.089,
+      "trial_sha256": "89c9d401b09549ca1695a8944ac6026fb156a054a07f44a6c6cbfc0d4cbc8151",
+      "turns": [
+        {
+          "answer_markers": true,
+          "elapsed_seconds": 16.835,
+          "events": [
+            "search_capabilities_invalid_arguments",
+            "found_issue",
+            "search_miss",
+            "found_issue",
+            "issue_read"
+          ],
+          "samples": [
+            [
+              3048,
+              34
+            ],
+            [
+              3138,
+              44
+            ],
+            [
+              3247,
+              33
+            ],
+            [
+              3348,
+              36
+            ],
+            [
+              3449,
+              50
+            ],
+            [
+              3554,
+              21
+            ]
+          ],
+          "seconds": 10.125,
+          "state": "completed",
+          "turn": 1,
+          "verified_calls": true
+        },
+        {
+          "answer_markers": true,
+          "elapsed_seconds": 24.553,
+          "events": [
+            "found_build",
+            "build_read"
+          ],
+          "samples": [
+            [
+              3585,
+              36
+            ],
+            [
+              3685,
+              51
+            ],
+            [
+              3800,
+              70
+            ]
+          ],
+          "seconds": 7.718,
+          "state": "completed",
+          "turn": 2,
+          "verified_calls": true
+        },
+        {
+          "answer_markers": true,
+          "elapsed_seconds": 40.465,
+          "events": [
+            "login_guest",
+            "search_miss",
+            "found_issue",
+            "issue_read",
+            "build_denied"
+          ],
+          "samples": [
+            [
+              3913,
+              19
+            ],
+            [
+              4001,
+              33
+            ],
+            [
+              4102,
+              44
+            ],
+            [
+              4211,
+              50
+            ],
+            [
+              4316,
+              51
+            ],
+            [
+              4467,
+              112
+            ]
+          ],
+          "seconds": 13.892,
+          "state": "completed",
+          "turn": 3,
+          "verified_calls": true
+        }
+      ]
+    },
+    {
+      "approval_control": false,
+      "audit": [
+        {
+          "attempts": 1,
+          "event": "issue_read",
+          "turn": 1
+        },
+        {
+          "attempts": 1,
+          "event": "build_read",
+          "turn": 2
+        },
+        {
+          "attempts": 1,
+          "event": "issue_read",
+          "turn": 3
+        },
+        {
+          "attempts": 0,
+          "event": "build_denied",
+          "turn": 3
+        }
+      ],
+      "client": "codex-cli 0.177.3",
+      "instructions_sha256": "ad2a2316ba0a87d06ffc284c6e337579bda3601f9bc9a05841296f4471d3b4ee",
+      "measurement": "automated_model_turns",
+      "questions_sha256": [
+        "05c9d2fd66e5051f76136f0b34ed6725f392b6061226d341e6e78fa9d0c5b106",
+        "b1effe6dafa6213f483211a4c48fdbad99ee4b2f26a1050afa6b4342a1121bb1",
+        "52328eaba756816258029821b24bde2799fb16d5fbfd49e9990e74512cd2511d"
+      ],
+      "ready_seconds": 10.15,
+      "trial_sha256": "89c9d401b09549ca1695a8944ac6026fb156a054a07f44a6c6cbfc0d4cbc8151",
+      "turns": [
+        {
+          "answer_markers": true,
+          "elapsed_seconds": 18.556,
+          "events": [
+            "search_capabilities_invalid_arguments",
+            "found_issue",
+            "found_issue",
+            "issue_read"
+          ],
+          "samples": [
+            [
+              3045,
+              34
+            ],
+            [
+              3135,
+              32
+            ],
+            [
+              3232,
+              44
+            ],
+            [
+              3341,
+              50
+            ],
+            [
+              3446,
+              38
+            ]
+          ],
+          "seconds": 7.768,
+          "state": "completed",
+          "turn": 1,
+          "verified_calls": true
+        },
+        {
+          "answer_markers": true,
+          "elapsed_seconds": 25.829,
+          "events": [
+            "found_build",
+            "build_read"
+          ],
+          "samples": [
+            [
+              3498,
+              31
+            ],
+            [
+              3593,
+              51
+            ],
+            [
+              3708,
+              62
+            ]
+          ],
+          "seconds": 7.273,
+          "state": "completed",
+          "turn": 2,
+          "verified_calls": true
+        },
+        {
+          "answer_markers": true,
+          "elapsed_seconds": 42.64,
+          "events": [
+            "login_guest",
+            "found_issue",
+            "issue_read",
+            "build_denied"
+          ],
+          "samples": [
+            [
+              3813,
+              19
+            ],
+            [
+              3901,
+              32
+            ],
+            [
+              3998,
+              50
+            ],
+            [
+              4103,
+              51
+            ],
+            [
+              4255,
+              187
+            ]
+          ],
+          "seconds": 15.144,
+          "state": "completed",
+          "turn": 3,
+          "verified_calls": true
+        }
+      ]
+    }
+  ]
+}

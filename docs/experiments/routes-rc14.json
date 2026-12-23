@@ -1,0 +1,243 @@
+{
+  "mode": "local_synthetic_upstreams_and_identity_provider",
+  "model_turns": 0,
+  "binary_sha256": {
+    "gateway": "8305be8ad9d48af9a2bb679967be3d99f0b08e4dc3510edb8bd49198970fbe13",
+    "sidecar": "e0dba2cab09571d24050481720649bf4de71f87ec4279184fbd63a3c27a0d039"
+  },
+  "checks": {
+    "cancellation": [
+      {
+        "path": "direct",
+        "writes": 1,
+        "matching_cancellations": 1,
+        "audit_attempts": 1,
+        "same_source_read_before_ack": true,
+        "other_source_ok": true,
+        "read_before_cancel_ack": true,
+        "cancel_to_read_ms": 20.1
+      },
+      {
+        "path": "sidecar",
+        "writes": 1,
+        "matching_cancellations": 1,
+        "audit_attempts": 1,
+        "same_source_read_before_ack": true,
+        "other_source_ok": true,
+        "read_before_cancel_ack": true,
+        "cancel_to_read_ms": 110.2
+      }
+    ],
+    "catalog_recovery": {
+      "fixture": "local_gateway_no_get_stream",
+      "initial_tools": 61,
+      "after_revocation": 60,
+      "searches_per_burst": 40,
+      "cold": {
+        "list_requests": 2,
+        "json_bytes": 9112,
+        "ms": 52.79
+      },
+      "expired": {
+        "list_requests": 2,
+        "json_bytes": 8918,
+        "ms": 8.07
+      },
+      "reload_and_denial_refresh_seconds": 0.325,
+      "unauthorized_dispatches": 0,
+      "mixed_revision_result": "catalog_unavailable",
+      "recovered_tools": 1,
+      "empty_result_reused": false
+    },
+    "http_demo": [
+      "HTTP demo authentication, identity isolation, hidden tools and live revocation passed"
+    ],
+    "identity_metrics": {
+      "user_logins": {
+        "direct": 2,
+        "sidecar": 2
+      },
+      "unauthenticated_rejections": {
+        "direct": 1,
+        "sidecar": 1
+      },
+      "user_directory_pages": {
+        "direct": 2,
+        "sidecar": 2
+      },
+      "cached_paired_lookups": 2,
+      "user_business": {
+        "requests": 8,
+        "success_pct": 75.0,
+        "identity_mean_pct": 75.0,
+        "by_subject": {
+          "guest": {
+            "ok": 2,
+            "denied": 2
+          },
+          "member": {
+            "ok": 4
+          }
+        },
+        "by_tool": {
+          "tickets.get": {
+            "ok": 4
+          },
+          "tickets.history": {
+            "ok": 2,
+            "denied": 2
+          }
+        },
+        "by_path": {
+          "direct": {
+            "ok": 3,
+            "denied": 1
+          },
+          "sidecar": {
+            "ok": 3,
+            "denied": 1
+          }
+        },
+        "by_stage": {
+          "authorization": {
+            "denied": 2
+          },
+          "tool": {
+            "ok": 6
+          }
+        },
+        "latency_ms": {
+          "p50": 3.11,
+          "p95": 7.26
+        },
+        "timeouts": 0
+      },
+      "upstream_service": {
+        "directory_pages": 1,
+        "business_calls": {
+          "get": 4,
+          "history": 2
+        },
+        "unexpected_credentials": 0
+      }
+    },
+    "log_search": [
+      "Log HTTP fixture passed. Rejected calls sent zero requests, reload and error mapping passed."
+    ],
+    "request_metrics": {
+      "requests": 26,
+      "success_pct": 30.77,
+      "identity_mean_pct": 38.64,
+      "by_subject": {
+        "developer": {
+          "ok": 6,
+          "invalid_arguments": 4,
+          "denied": 2,
+          "tool_error": 4,
+          "rate_limited": 2,
+          "not_found": 2,
+          "upstream_timeout": 2
+        },
+        "guest": {
+          "ok": 2,
+          "denied": 2
+        }
+      },
+      "by_tool": {
+        "builds.get": {
+          "ok": 2,
+          "denied": 2
+        },
+        "extra.slow_write": {
+          "upstream_timeout": 2
+        },
+        "issues.get": {
+          "ok": 6,
+          "invalid_arguments": 4,
+          "denied": 2,
+          "tool_error": 4,
+          "rate_limited": 2,
+          "not_found": 2
+        }
+      },
+      "by_path": {
+        "direct": {
+          "ok": 4,
+          "invalid_arguments": 2,
+          "denied": 2,
+          "tool_error": 2,
+          "rate_limited": 1,
+          "not_found": 1,
+          "upstream_timeout": 1
+        },
+        "sidecar": {
+          "ok": 4,
+          "invalid_arguments": 2,
+          "denied": 2,
+          "tool_error": 2,
+          "rate_limited": 1,
+          "not_found": 1,
+          "upstream_timeout": 1
+        }
+      },
+      "by_stage": {
+        "authorization": {
+          "denied": 2
+        },
+        "tool": {
+          "ok": 8,
+          "invalid_arguments": 4,
+          "denied": 2,
+          "tool_error": 4,
+          "rate_limited": 2,
+          "not_found": 2
+        },
+        "transport": {
+          "upstream_timeout": 2
+        }
+      },
+      "latency_ms": {
+        "p50": 1.39,
+        "p95": 188.99
+      },
+      "timeouts": 2,
+      "corrections": {
+        "unchanged_failed": 2,
+        "changed": 2,
+        "changed_succeeded": 2
+      },
+      "upstream": {
+        "issues.get": 20,
+        "builds.get": 2,
+        "extra.slow_write": 2
+      }
+    },
+    "session_recovery": [
+      "Completed write followed by 401: one write, one rotation for 40 callers, same session",
+      "Old request ended in 0.07 s from switch, 3 actions blocked during browser login",
+      "Late prior-account result suppressed, previous grant revoked, guest write denied"
+    ],
+    "sidecar": [
+      "40 searches, 1 tools/list page, 584 serialized JSON bytes, 5.9 ms total",
+      "Direct and Sidecar workflow, argument correction, switching, revocation and zero unauthorized upstream calls passed",
+      "Third source, paginated discovery, delayed writes (one dispatch per path) and upstream isolation passed"
+    ],
+    "timeout_recovery": [
+      "call ok 0.003 s, events at return 2",
+      "events after delayed acknowledgement 2",
+      "run ok 0.006 s, events at return 4",
+      "events after delayed acknowledgement 4"
+    ]
+  },
+  "disposable_db": {
+    "mode": "separate_real_loopback_databases",
+    "stdio_and_http_checks": [
+      "Redis prefix, set, get, TTL, delete passed",
+      "MySQL schema, parameterized CRUD, primary key and duplicate handling passed",
+      "Same-session revocation, rejected YAML, recovery, write switch and removal passed",
+      "HTTP and Sidecar write access, guest denial, production read-only and restoration passed"
+    ],
+    "identical_connector_runs": 2,
+    "connector_report_sha256": "d7be557dd5aab2551cce2e55fa55efc9ba723b7e3047a1bb2b92332cee0f7d7b"
+  }
+}

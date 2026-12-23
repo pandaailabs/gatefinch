@@ -1,0 +1,65 @@
+{
+  "measurement": "fixed_query_replay",
+  "model_turns": 0,
+  "business_calls": 0,
+  "data_sha256": "5d58b88f0fb148b8a29a33cea019867d55184ccbf6b28641224b31e77108b4fa",
+  "removed_from_control": {
+    "errors": [
+      "故障",
+      "报错"
+    ],
+    "owner": [
+      "维护人"
+    ]
+  },
+  "steps": 75,
+  "unsearched": 0,
+  "with_additions": 75,
+  "without_additions": 69,
+  "gained_by_additions": 6,
+  "lost_by_additions": 0,
+  "rank_changes": [
+    {
+      "trial": 1,
+      "task": 6,
+      "step": 1,
+      "with_additions": 1,
+      "without_additions": 0
+    },
+    {
+      "trial": 1,
+      "task": 16,
+      "step": 2,
+      "with_additions": 1,
+      "without_additions": 0
+    },
+    {
+      "trial": 2,
+      "task": 6,
+      "step": 1,
+      "with_additions": 1,
+      "without_additions": 0
+    },
+    {
+      "trial": 2,
+      "task": 16,
+      "step": 2,
+      "with_additions": 1,
+      "without_additions": 0
+    },
+    {
+      "trial": 3,
+      "task": 6,
+      "step": 1,
+      "with_additions": 1,
+      "without_additions": 0
+    },
+    {
+      "trial": 3,
+      "task": 16,
+      "step": 2,
+      "with_additions": 1,
+      "without_additions": 0
+    }
+  ]
+}

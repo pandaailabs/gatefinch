@@ -1,0 +1,10 @@
+{
+  "gateway": "eaead7c7ccb035f03e74056c84ee8ee8b812d5625bd389c689d433f9648aab59",
+  "candidate": "93d33dac7f08df91d5c63c08a275a7fe550150871083d2ee890cc4952f54d492",
+  "control": "b4c2fb5d253de99b94d41b68a3de61c0f8547dd9bc618a85359cc0a2ebb52408",
+  "note": "Use search_capabilities({resource,action}) or {name} for schema. For two known steps use {queries:[{resource,action},{resource,action}]}. Check matches. Refine misses or partials. Use run({name,arguments}) once per approved step.",
+  "length": 229,
+  "model_inference": false,
+  "only_initial_note_changed": true,
+  "identical_tool_definitions": 5
+}

@@ -1,0 +1,37 @@
+{
+  "mode": "loopback_disposable_databases_no_model",
+  "mysql": "8.4.13",
+  "redis": "7.2.4",
+  "sha256": {
+    "gateway": "ea82d3b752df0ece8200f8ed765d31468843ec64ddb173d83d0c8b79a5704ecb",
+    "sidecar": "b4c2fb5d253de99b94d41b68a3de61c0f8547dd9bc618a85359cc0a2ebb52408",
+    "example": "c4eb5b000cac3c881d5e3a9adf3ac8f77644470742b30d8ebd994e5029d435c8"
+  },
+  "initial_unique_queries": 18,
+  "restored_unique_queries": 18,
+  "executed_tools": [
+    "cache.delete",
+    "cache.get",
+    "cache.set",
+    "cache.ttl",
+    "db.delete",
+    "db.insert",
+    "db.query",
+    "db.schema",
+    "db.update"
+  ],
+  "denials_by_identity_and_route": {
+    "guest_sidecar": 5,
+    "guest_direct": 5,
+    "developer_sidecar": 10,
+    "developer_direct": 10
+  },
+  "denials_by_phase": {
+    "guest": 10,
+    "production": 10,
+    "rejected_reload": 10
+  },
+  "denied_dispatch_attempts": 0,
+  "invalid_reload_retained_read_only": true,
+  "verified_cleanup": true
+}

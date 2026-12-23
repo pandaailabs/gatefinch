@@ -1,0 +1,21 @@
+{
+  "gateway_sha256": "59454c712adcd00111eab5c1cb9d62fdbb93f20ad5ee91c7566047624d54892a",
+  "results": {
+    "external_control": {
+      "passed": true,
+      "proxy_requests": 1
+    },
+    "remote.py": {
+      "passed": true,
+      "proxy_requests": 0
+    },
+    "log_search.py": {
+      "passed": true,
+      "proxy_requests": 0
+    },
+    "team.py": {
+      "passed": true,
+      "proxy_requests": 0
+    }
+  }
+}

@@ -1,0 +1,35 @@
+--- a/crates/gatefinch-sidecar/src/tools.rs
++++ b/crates/gatefinch-sidecar/src/tools.rs
+@@ -32,7 +32,7 @@
+         ),
+         definition(
+             "search_capabilities",
+-            "Find authorized tools. For one action, combine resource and action in one search. Only for two distinct steps, use queries in step order. Each returns up to five summaries. Use name alone to inspect one exact schema. Never invokes a business tool.",
++            "Find authorized tools by resource type and requested action. Use query like 'invoice amount' or '发票 金额'. Leave record IDs for run. For two known steps use queries once in order. When a match fits, use run. Use name alone for the exact schema. Search never executes tools.",
+             discovery_schema(),
+             &[],
+         ),
+@@ -40,7 +40,7 @@
+         // so schema-constrained model backends can still generate the selected input.
+         definition(
+             "run",
+-            "Invoke the selected tool once with its input schema. Report the answer immediately after the final successful step. Never use the answer as a new ID. Never replay uncertain writes.",
++            "Call the matching action once. For a requested follow-up, pass the related record ID directly to the requested action. Stop after the last result. Never use an answer as an ID or retry an uncertain write.",
+             json!({"name":{"type":"string","description":"Full source.tool returned by search_capabilities."},"arguments":{"type":"object","additionalProperties":true,"description":"Input object according to the tool schema, e.g. {\"id\":\"A-1\"}. Copy the requested record ID exactly. Never use the tool name or the answer as an ID."}}),
+             &["name", "arguments"],
+         ),
+@@ -49,10 +49,10 @@
+ 
+ fn discovery_schema() -> Value {
+     let mut fields = json!({
+-        "resource":{"type":"string","maxLength":128,"description":"Object type, e.g. invoice or 发票. Exclude IDs."},
+-        "action":{"type":"string","maxLength":128,"description":"Action, e.g. owner, details, 状态."},
+-        "query":{"type":"string","maxLength":512,"description":"Free-text resource and action keywords."},
+-        "source":{"type":"string","description":"Exact source filter."},
++        "resource":{"type":"string","maxLength":128,"description":"Object noun from the request. Exclude IDs and ID prefixes."},
++        "action":{"type":"string","maxLength":128,"description":"Specific operation or field the user asked for."},
++        "query":{"type":"string","maxLength":512,"description":"Resource type and action together in the user's language, without IDs."},
++        "source":{"type":"string","description":"Optional exact source filter. Omit if unknown."},
+         "limit":{"type":"integer","minimum":1,"maximum":5,"default":5}
+     });
+     let pair = json!({

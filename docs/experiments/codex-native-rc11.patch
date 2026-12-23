@@ -1,0 +1,18 @@
+--- a/crates/gatefinch-sidecar/src/main.rs
++++ b/crates/gatefinch-sidecar/src/main.rs
+@@ -19,7 +19,14 @@
+ 
+ impl ServerHandler for Sidecar {
+     fn get_info(&self) -> ServerInfo {
+-        ServerInfo::new(ServerCapabilities::builder().enable_tools().build())
++        ServerInfo::new(ServerCapabilities::builder().enable_tools().build()).with_instructions(
++            concat!(
++                "Use search_capabilities({resource,action}) or {name} for schema. ",
++                "For two known steps use {queries:[{resource,action},{resource,action}]}. ",
++                "Check matches. Refine misses or partials. ",
++                "Use run({name,arguments}) once per approved step."
++            ),
++        )
+     }
+     async fn list_tools(
+         &self,

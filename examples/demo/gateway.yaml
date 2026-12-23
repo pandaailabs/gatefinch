@@ -1,0 +1,23 @@
+version: 1
+sources:
+  issues:
+    backend:
+      kind: mcp
+      url: http://127.0.0.1:18801/mcp
+      tools: [get]
+    aliases:
+      get: ["工单详情", "查工单", "issue details"]
+  builds:
+    backend:
+      kind: mcp
+      url: http://127.0.0.1:18802/mcp
+      tools: [get]
+    aliases:
+      get: ["构建失败", "构建结果", "failed build"]
+roles:
+  developer:
+    members: [{issuer: demo, subject: developer}]
+    allow: [issues.get, builds.get]
+  guest:
+    members: [{issuer: demo, subject: guest}]
+    allow: [issues.get]

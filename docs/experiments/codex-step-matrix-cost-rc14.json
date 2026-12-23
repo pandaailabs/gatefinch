@@ -1,0 +1,32 @@
+{
+  "tasks_per_group": 60,
+  "first_input_deltas": {
+    "-13612": 60
+  },
+  "groups": {
+    "direct": {
+      "first_input": 1067088,
+      "paired_rounds": 165,
+      "paired_input": 2957148,
+      "extra_rounds": 3,
+      "extra_input": 53604,
+      "total_input": 3010752
+    },
+    "sidecar": {
+      "first_input": 250368,
+      "paired_rounds": 165,
+      "paired_input": 722040,
+      "extra_rounds": 105,
+      "extra_input": 497377,
+      "total_input": 1219417
+    }
+  },
+  "change": {
+    "first_input": -816720,
+    "paired_rounds": 0,
+    "paired_input": -2235108,
+    "extra_rounds": 102,
+    "extra_input": 443773,
+    "total_input": -1791335
+  }
+}

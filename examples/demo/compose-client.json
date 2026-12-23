@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "gatefinch-demo": {
+      "command": "docker",
+      "args": ["compose", "-f", "/absolute/path/to/compose.yaml", "exec", "-T", "gateway", "gatefinch-sidecar", "--demo", "/tmp/demo"]
+    }
+  }
+}

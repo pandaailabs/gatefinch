@@ -1,0 +1,25 @@
+version: 1
+sources:
+  logs:
+    # When switching providers, also replace Elasticsearch in both aliases.
+    aliases:
+      services: ["Elasticsearch services", "日志服务列表"]
+      query: ["Elasticsearch query", "查询日志", "搜索日志", "错误日志"]
+    timeout_ms: 5000
+    concurrency: 4
+    backend:
+      kind: log_search
+      provider: elasticsearch  # or opensearch
+      url: https://search.example.org
+      authorization_env: GATEFINCH_LOG_AUTH
+      index: app-logs-*
+      services: [checkout, billing]
+      service_field: service.name
+      timestamp_field: "@timestamp"
+      level_field: log.level
+      trace_field: trace.id
+      message_field: message
+roles:
+  reader:
+    members: [{issuer: local, subject: local}]
+    allow: [logs.services, logs.query]

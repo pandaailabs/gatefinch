@@ -1,0 +1,64 @@
+{
+  "additional_files": {
+    "aho-corasick-1.1.5/UNLICENSE": "7e12e5df4bae12cb21581ba157ced20e1986a0508dd10d0e8a4ab9a4cf94e85c",
+    "byteorder-1.5.1/UNLICENSE": "7e12e5df4bae12cb21581ba157ced20e1986a0508dd10d0e8a4ab9a4cf94e85c",
+    "linux-raw-sys-0.12.1/COPYRIGHT": "3290ae0fbc9ddb77d2239121d710f0bb9d31b3b4744e6d97fe01e652b4c1870b",
+    "memchr-2.8.4/UNLICENSE": "7e12e5df4bae12cb21581ba157ced20e1986a0508dd10d0e8a4ab9a4cf94e85c",
+    "rand-0.10.5/COPYRIGHT": "b45e2cf53cd85e1c44330bdaf8dea7102f3703a113c849009b058bb43d6e2d86",
+    "rand_core-0.10.1/COPYRIGHT": "92b81db30f7ab6d693e0af5661a40d273ca1947e891123ed823924192c10cbc7",
+    "redis-1.8.0/src/cluster_handling/async_connection/LICENSE": "7f4d8ae1bbfc175954345b1596873417dd9d9ecea31862137e5e2af0d0ccde64",
+    "regex-syntax-0.8.12/src/unicode_tables/LICENSE-UNICODE": "74db5baf44a41b1000312c673544b3374e4198af5605c7f9080a402cec42cfa3",
+    "ring-0.17.14/src/polyfill/once_cell/LICENSE-APACHE": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+    "ring-0.17.14/src/polyfill/once_cell/LICENSE-MIT": "6ee2ed6c77710de911761acd5fc1ad1da00f476beb1a7ef27e78c2d1858deafc",
+    "ring-0.17.14/third_party/fiat/LICENSE": "9eacbcb81be660840c714a560a9d65ba07913db98dd4baf969f78dd499fdd60f",
+    "rustix-1.1.6/COPYRIGHT": "377c2e7c53250cc5905c0b0532d35973392af16ffb9596a41d99d202cf3617c9",
+    "security-framework-3.7.0/THIRD_PARTY": "522fccc56dcbadbe90ab5524a17b8127cde3f951c30c17002641caf44959c22a",
+    "tracing-core-0.1.37/src/spin/LICENSE": "58545fed1565e42d687aecec6897d35c6d37ccb71479a137c0deb2203e125c79",
+    "utf8_iter-1.1.0/COPYRIGHT": "c30152c94a6d75e021adbc52b3a52470366a46edb917e17deae3259251af244c",
+    "utf_types-1.0.0/COPYRIGHT": "3210be7332b5bdf48eb24a945258b9f38616a2cceb0dfc06e3c3c7e9740475a0"
+  },
+  "checked_archives": 193,
+  "local_copies": {
+    "keyed_priority_queue-0.4.2/local copy: packaging/licenses/keyed_priority_queue-0.4.2.txt": "824f627ec8266fa82057490c3d0982c9b327dca9de1c3c77ebb0128a13621a13",
+    "rmcp-1.8.0/local copy: packaging/licenses/rmcp-1.8.0.txt": "0382b0057770ca05e9c350a50aa3b1c1fea84da0bc81d723bf00b9aa841be58a"
+  },
+  "lock_sha256": "3ca83b652475126a1e34df32b87ba900cd73eb3cdafe761b0a8dbcb876a51c4d",
+  "origins": {
+    "keyed_priority_queue-0.4.2": {
+      "copy": "packaging/licenses/keyed_priority_queue-0.4.2.txt",
+      "crate_sha256": "4ee7893dab2e44ae5f9d0173f26ff4aa327c10b01b06a72b52dd9405b628640d",
+      "crate_subdirectory": "keyed_priority_queue",
+      "file_sha256": "824f627ec8266fa82057490c3d0982c9b327dca9de1c3c77ebb0128a13621a13",
+      "git_blob": "895e8a8117b6d9c48e05eda1255b663ebae81e54",
+      "license_identifier": "MIT",
+      "manual_review": "pending",
+      "source": "https://github.com/AngelicosPhosphoros/keyed_priority_queue/blob/2656a970a1ff174010bb8ebfb676f922d2d59599/LICENSE.md"
+    },
+    "rmcp-1.8.0": {
+      "copy": "packaging/licenses/rmcp-1.8.0.txt",
+      "crate_sha256": "1d1f571c72940a19d9532fe52dbea8bc9912bf1d766c2970bb824056b86f3f59",
+      "crate_subdirectory": "crates/rmcp",
+      "file_sha256": "0382b0057770ca05e9c350a50aa3b1c1fea84da0bc81d723bf00b9aa841be58a",
+      "git_blob": "4a93985763241755401a10678395303de4e720ba",
+      "license_identifier": "Apache-2.0",
+      "manual_review": "pending",
+      "source": "https://github.com/modelcontextprotocol/rust-sdk/blob/25220361d5540715294c501c289d79de4bec2bfc/LICENSE"
+    }
+  },
+  "platforms": {
+    "linux-amd64": {
+      "archive_files": 339,
+      "bundles": 2,
+      "dependencies": 189,
+      "nested": 6,
+      "notices_sha256": "8c807d87fab365c9ed91c17ec705f6e28d1d86c4b280b2c4b4bdb52bee14063d"
+    },
+    "macos-arm64": {
+      "archive_files": 325,
+      "bundles": 1,
+      "dependencies": 182,
+      "nested": 6,
+      "notices_sha256": "a87ad68b8a0df91a49490e2eacdad3991cfed970a19e8de8835f52f96537ed5f"
+    }
+  }
+}

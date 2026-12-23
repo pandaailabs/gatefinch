@@ -1,0 +1,32 @@
+{
+  "keyed_priority_queue-0.4.2": {
+    "archive_vcs": {
+      "git": {
+        "sha1": "2656a970a1ff174010bb8ebfb676f922d2d59599"
+      },
+      "path_in_vcs": "keyed_priority_queue"
+    },
+    "cargo_lock_checksum": "4ee7893dab2e44ae5f9d0173f26ff4aa327c10b01b06a72b52dd9405b628640d",
+    "file": "packaging/licenses/keyed_priority_queue-0.4.2.txt",
+    "file_sha256": "824f627ec8266fa82057490c3d0982c9b327dca9de1c3c77ebb0128a13621a13",
+    "license_identifier": "MIT",
+    "manual_review": "pending",
+    "repository": "https://github.com/AngelicosPhosphoros/keyed_priority_queue",
+    "upstream_text_verified": false
+  },
+  "rmcp-1.8.0": {
+    "archive_vcs": {
+      "git": {
+        "sha1": "25220361d5540715294c501c289d79de4bec2bfc"
+      },
+      "path_in_vcs": "crates/rmcp"
+    },
+    "cargo_lock_checksum": "1d1f571c72940a19d9532fe52dbea8bc9912bf1d766c2970bb824056b86f3f59",
+    "file": "LICENSE",
+    "file_sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a",
+    "license_identifier": "Apache-2.0",
+    "manual_review": "pending",
+    "repository": "https://github.com/modelcontextprotocol/rust-sdk/",
+    "upstream_text_verified": false
+  }
+}

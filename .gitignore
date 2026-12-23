@@ -1,0 +1,8 @@
+/target/
+/.env*
+.DS_Store
+
+*.token
+.gatefinch-demo/
+__pycache__/
+.ruff_cache/

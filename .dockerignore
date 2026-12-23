@@ -1,0 +1,12 @@
+**
+!Cargo.toml
+!Cargo.lock
+!crates/
+!crates/*/
+!crates/*/Cargo.toml
+!crates/*/src/
+!crates/*/src/**/*.rs
+!crates/*/src/*.rs
+!examples/
+!examples/demo/
+!examples/demo/gateway.yaml

@@ -1,0 +1,49 @@
+name: gatefinch-demo
+x-fixture: &fixture
+  image: python:3.12-slim-bookworm
+  user: "65532:65532"
+  network_mode: "service:gateway"
+  read_only: true
+  volumes:
+    - type: bind
+      source: ./examples/demo/upstream.py
+      target: /demo/upstream.py
+      read_only: true
+      bind:
+        create_host_path: false
+    - type: bind
+      source: ./examples/demo/ready.sh
+      target: /demo/ready.sh
+      read_only: true
+      bind:
+        create_host_path: false
+  # A restarted fixture loses its MCP sessions. Wait for discovery in this
+  # process before accepting the Gateway's previously cached tool names.
+  entrypoint: ["python", "-B", "/demo/upstream.py"]
+  healthcheck:
+    test: ["CMD", "/bin/bash", "--noprofile", "--norc", "/demo/ready.sh"]
+    interval: 2s
+    timeout: 2s
+    retries: 20
+services:
+  gateway:
+    build: .
+    command: ["/opt/gatefinch/demo.yaml", "--demo-http", "18800", "/tmp/demo"]
+    read_only: true
+    tmpfs:
+      - /tmp:mode=1777
+    healthcheck:
+      test: ["CMD", "test", "-s", "/tmp/demo/endpoint"]
+      interval: 2s
+      timeout: 2s
+      retries: 10
+  issues:
+    <<: *fixture
+    command: ["issues"]
+    environment:
+      GATEFINCH_DEMO_PORT: "18801"
+  builds:
+    <<: *fixture
+    command: ["builds"]
+    environment:
+      GATEFINCH_DEMO_PORT: "18802"

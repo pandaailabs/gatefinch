@@ -1,0 +1,37 @@
+{
+  "measurement": "local_keycloak_browser",
+  "accounts": "synthetic",
+  "release": "0.0.1-rc.14",
+  "host": "macos_arm64",
+  "binary_sha256": {
+    "gateway": "8305be8ad9d48af9a2bb679967be3d99f0b08e4dc3510edb8bd49198970fbe13",
+    "sidecar": "e0dba2cab09571d24050481720649bf4de71f87ec4279184fbd63a3c27a0d039"
+  },
+  "keycloak": "26.8.4",
+  "attempts": [
+    {
+      "runtime": "OpenLogic 21.0.9 x86_64",
+      "result": "discovery_not_ready_in_150s",
+      "browser_started": false
+    },
+    {
+      "runtime": "JBR 21.0.7 arm64",
+      "result": "passed",
+      "observations": [
+        "Disposable Keycloak realm ready",
+        "Testing Chromium 159.0.8154.113",
+        "Direct login, wrong realm rejection and guest denial passed",
+        "Both sessions denied after reload. Directory sync in 0.459 s",
+        "Two one-shot timed-out writes, single permit reuse, outage isolation and replacement passed",
+        "Verified 18 upstream calls, 4 audited denials with zero dispatch and 2 timeouts",
+        "Rejected login returned login_denied in 0.574 s with no grant and no additional upstream requests.",
+        "Explicit new login after denial succeeded."
+      ]
+    }
+  ],
+  "separate_local_signed_claim_tests": {
+    "google_passed": 6,
+    "entra_passed": 6,
+    "live_cloud_tenants": 0
+  }
+}

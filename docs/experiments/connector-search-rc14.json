@@ -1,0 +1,44 @@
+{
+  "mode": "local_discovery_no_model_no_databases",
+  "sha256": {
+    "gateway": "8305be8ad9d48af9a2bb679967be3d99f0b08e4dc3510edb8bd49198970fbe13",
+    "sidecar": "e0dba2cab09571d24050481720649bf4de71f87ec4279184fbd63a3c27a0d039",
+    "control": "6692c11c049c03279eae5a46259e65d883ca8492f0d8453993fda889f736cdc9"
+  },
+  "without_aliases": {
+    "queries": 26,
+    "only_target": 3,
+    "top5": 8,
+    "partial": 8
+  },
+  "previous_without_aliases": {
+    "queries": 26,
+    "only_target": 3,
+    "top5": 8,
+    "partial": 8
+  },
+  "with_aliases": {
+    "queries": 26,
+    "only_target": 26,
+    "top5": 26,
+    "partial": 0
+  },
+  "ambiguous": {
+    "lookups": 15,
+    "with_declared_writes": 0,
+    "write_candidates": 0
+  },
+  "previous_with_aliases": {
+    "queries": 26,
+    "only_target": 26,
+    "top5": 26,
+    "partial": 0
+  },
+  "previous_ambiguous": {
+    "lookups": 15,
+    "with_declared_writes": 0,
+    "write_candidates": 0
+  },
+  "no_declared_writes_on_partial": 5,
+  "denied_per_read_only_identity_and_route": 5
+}

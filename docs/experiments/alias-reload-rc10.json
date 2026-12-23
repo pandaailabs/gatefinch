@@ -1,0 +1,38 @@
+{
+  "sha256": {
+    "gatefinch": "e6fb3e6683af26d9c5365cf2e46dc911908c04c78c08275a3b5541253e2d1345",
+    "gatefinch-sidecar": "812f95cb8bbdb05b9dd944ac19f8e066db7c80b6768fc357010adcd3ce5da120"
+  },
+  "mode": "post_hoc_replay_no_model",
+  "aliases_added_per_source": {
+    "errors": "报错",
+    "owner": "维护人"
+  },
+  "recorded_queries": {
+    "default": {
+      "steps": 75,
+      "top5_before": 68,
+      "top5_after": 74,
+      "gained": 6,
+      "rank_drops": 0
+    },
+    "combined": {
+      "steps": 75,
+      "top5_before": 68,
+      "top5_after": 68,
+      "gained": 0,
+      "rank_drops": 0
+    }
+  },
+  "synthetic_action_probes": 40,
+  "observed_seconds": {
+    "add": 0.428,
+    "revoke": 0.435,
+    "restore": 0.431
+  },
+  "denied_after_revocation": [
+    "direct",
+    "sidecar"
+  ],
+  "original_top5_restored": true
+}

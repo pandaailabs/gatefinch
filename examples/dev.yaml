@@ -1,0 +1,41 @@
+# Local disposable databases only. Remove write grants before sharing.
+version: 1
+sources:
+  cache:
+    aliases:
+      get: ["Redis get", "读取缓存", "读取键值"]
+      ttl: ["Redis TTL", "缓存有效期", "剩余过期时间", "expiration"]
+      set: ["Redis set", "写入缓存", "设置键值"]
+      delete: ["Redis delete", "缓存删除", "删除缓存键", "删除单键"]
+    backend:
+      kind: redis
+      environment: development
+      url_env: GATEFINCH_REDIS_URL
+      prefix: "demo:"
+      write: true
+    timeout_ms: 2000
+  db:
+    aliases:
+      schema: ["MySQL schema", "数据库表结构", "表字段", "describe table"]
+      query: ["MySQL query", "数据库查询", "读取行", "select rows"]
+      insert: ["MySQL insert", "数据库插入", "新增一行"]
+      update: ["MySQL update", "数据库修改", "更新一行", "edit row"]
+      delete: ["MySQL delete", "数据库删除", "删除一行"]
+    backend:
+      kind: mysql
+      environment: test
+      url_env: GATEFINCH_MYSQL_URL
+      tables:
+        items:
+          primary_key: id
+          columns: [id, title]
+      write: true
+    concurrency: 4
+    max_bytes: 16384
+roles:
+  reader:
+    members: [{issuer: local, subject: local}]
+    allow: [cache.get, cache.ttl, db.schema, db.query]
+  writer:
+    members: [{issuer: local, subject: local}]
+    allow: [cache.set, cache.delete, db.insert, db.update, db.delete]

@@ -1,0 +1,26 @@
+version: 1
+team:
+  public_origin: https://gateway.example.org
+  oidc:
+    provider: keycloak
+    issuer: https://sso.example.org/realms/development
+  client_id: replace-with-provider-client-id
+  client_secret_env: GATEFINCH_OIDC_SECRET
+  clients:
+    gatefinch-sidecar: http://127.0.0.1/callback
+    desktop-client: http://127.0.0.1:38471/callback
+  access_seconds: 300
+sources:
+  issues:
+    backend:
+      kind: mcp
+      url: https://issues.example.org/mcp
+      tools: [get]
+    aliases:
+      get: ["工单详情", "issue details"]
+roles:
+  developer:
+    members:
+      - issuer: https://sso.example.org/realms/development
+        subject: replace-with-verified-sub
+    allow: [issues.get]

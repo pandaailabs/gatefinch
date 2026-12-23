@@ -1,0 +1,87 @@
+{
+  "method": "post_hoc_lookup_only_no_model",
+  "inputs": {
+    "gateway": "59454c712adcd00111eab5c1cb9d62fdbb93f20ad5ee91c7566047624d54892a",
+    "sidecar": "6692c11c049c03279eae5a46259e65d883ca8492f0d8453993fda889f736cdc9",
+    "instructions": null,
+    "client": "codex-cli 0.177.3"
+  },
+  "results": [
+    {
+      "search": {
+        "resource": "CI",
+        "query": "CI-1832 状态"
+      },
+      "top5": [
+        "incidents.status"
+      ]
+    },
+    {
+      "search": {
+        "resource": "CI",
+        "query": "状态"
+      },
+      "top5": [
+        "incidents.status"
+      ]
+    },
+    {
+      "search": {
+        "resource": "CI",
+        "query": "status"
+      },
+      "top5": [
+        "incidents.status"
+      ]
+    },
+    {
+      "search": {
+        "resource": "构建",
+        "query": "CI-1832 状态"
+      },
+      "top5": [
+        "builds.status"
+      ]
+    },
+    {
+      "search": {
+        "source": "builds",
+        "query": "CI-1832 状态"
+      },
+      "top5": [
+        "builds.status"
+      ]
+    },
+    {
+      "search": {
+        "query": "CI-1832 状态"
+      },
+      "top5": [
+        "alerts.status",
+        "builds.status",
+        "changes.status",
+        "clusters.status",
+        "containers.status"
+      ]
+    },
+    {
+      "search": {
+        "resource": "build",
+        "action": "status"
+      },
+      "top5": [
+        "builds.status"
+      ]
+    },
+    {
+      "search": {
+        "resource": "CI",
+        "query": "CI-1832 状态",
+        "source": "builds"
+      },
+      "top5": [
+        "builds.status"
+      ]
+    }
+  ]
+}

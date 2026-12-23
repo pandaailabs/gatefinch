@@ -1,0 +1,14 @@
+version: 1
+sources:
+  issues:
+    backend:
+      kind: mcp
+      url: http://127.0.0.1:8800/mcp
+      tools: [get]
+    timeout_ms: 5000
+    max_bytes: 16384
+    concurrency: 8
+roles:
+  developer:
+    members: [{issuer: local, subject: local}]
+    allow: [issues.get]

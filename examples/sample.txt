@@ -1,0 +1,3 @@
+12:01 INFO build B-17 queued
+12:02 WARN build B-17 slow dependency
+12:03 INFO build B-17 finished

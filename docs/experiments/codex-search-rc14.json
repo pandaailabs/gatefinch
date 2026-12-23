@@ -1,0 +1,179 @@
+{
+  "method": "replay_recorded_queries_with_fixed_business_history_no_model",
+  "gateway": "8305be8ad9d48af9a2bb679967be3d99f0b08e4dc3510edb8bd49198970fbe13",
+  "control": "6692c11c049c03279eae5a46259e65d883ca8492f0d8453993fda889f736cdc9",
+  "candidate": "e0dba2cab09571d24050481720649bf4de71f87ec4279184fbd63a3c27a0d039",
+  "results": {
+    "codex-local-rc13.jsonl": {
+      "sha256": "e5f1d8b475f93097bc90c90855869472b92905731e0d1562bf9f83c6c5e4fdc8",
+      "reference": "6692c11c049c03279eae5a46259e65d883ca8492f0d8453993fda889f736cdc9",
+      "calls": 177,
+      "lists": 177,
+      "differences_before_this_change": 0,
+      "original": 44,
+      "before": 44,
+      "after": 46,
+      "gained": 2,
+      "lost": 0,
+      "rank_drops": 0,
+      "first_before": 30,
+      "first_after": 30,
+      "steps": 75,
+      "unsearched": 9,
+      "recorded": 44,
+      "unreplayed_invalid": 3,
+      "changes": [
+        {
+          "trial": 1,
+          "task": 12,
+          "event": 1,
+          "offset": 0,
+          "first": true,
+          "before": [
+            "incidents.status"
+          ],
+          "after": [
+            "alerts.status",
+            "builds.status",
+            "changes.status",
+            "clusters.status",
+            "containers.status"
+          ],
+          "partial_before": false,
+          "partial_after": true
+        },
+        {
+          "trial": 2,
+          "task": 12,
+          "event": 1,
+          "offset": 0,
+          "first": true,
+          "before": [
+            "incidents.status"
+          ],
+          "after": [
+            "alerts.status",
+            "builds.status",
+            "changes.status",
+            "clusters.status",
+            "containers.status"
+          ],
+          "partial_before": false,
+          "partial_after": true
+        },
+        {
+          "trial": 3,
+          "task": 12,
+          "event": 1,
+          "offset": 0,
+          "first": true,
+          "before": [
+            "incidents.errors",
+            "incidents.events",
+            "incidents.get",
+            "incidents.history",
+            "incidents.labels"
+          ],
+          "after": [],
+          "partial_before": false,
+          "partial_after": false
+        },
+        {
+          "trial": 3,
+          "task": 12,
+          "event": 2,
+          "offset": 0,
+          "first": false,
+          "before": [
+            "incidents.status"
+          ],
+          "after": [
+            "alerts.status",
+            "builds.status",
+            "changes.status",
+            "clusters.status",
+            "containers.status"
+          ],
+          "partial_before": false,
+          "partial_after": true
+        }
+      ]
+    },
+    "codex-rc11-native.jsonl": {
+      "sha256": "714c59af7beaf2ec9f4f9273a2254962ce4e20a7b2917788ef3af974c0a9a6d3",
+      "reference": "b4c2fb5d253de99b94d41b68a3de61c0f8547dd9bc618a85359cc0a2ebb52408",
+      "calls": 82,
+      "lists": 97,
+      "differences_before_this_change": 0,
+      "original": 63,
+      "before": 63,
+      "after": 63,
+      "gained": 0,
+      "lost": 0,
+      "rank_drops": 0,
+      "first_before": 63,
+      "first_after": 63,
+      "steps": 75,
+      "unsearched": 1,
+      "recorded": 63,
+      "changes": []
+    },
+    "codex-rc10.jsonl": {
+      "sha256": "66e7de053a0341b0454bf341a9b62da50f95b9cba2862094163093bb224b0505",
+      "reference": "812f95cb8bbdb05b9dd944ac19f8e066db7c80b6768fc357010adcd3ce5da120",
+      "calls": 70,
+      "lists": 83,
+      "differences_before_this_change": 0,
+      "original": 68,
+      "before": 68,
+      "after": 68,
+      "gained": 0,
+      "lost": 0,
+      "rank_drops": 0,
+      "first_before": 68,
+      "first_after": 68,
+      "steps": 75,
+      "unsearched": 0,
+      "recorded": 68,
+      "changes": []
+    },
+    "codex-rc9-three.jsonl": {
+      "sha256": "ef6081be84e5bc12c7d0e58abbfb581d9542fd9d30d44cfed31da59a6ea635f1",
+      "reference": "5bc0c94dc7c447dfe8bb60b804af5fea94463a7b6d891d88c46e0fd6cadb139b",
+      "calls": 71,
+      "lists": 88,
+      "differences_before_this_change": 6,
+      "original": 68,
+      "before": 74,
+      "after": 74,
+      "gained": 0,
+      "lost": 0,
+      "rank_drops": 0,
+      "first_before": 74,
+      "first_after": 74,
+      "steps": 75,
+      "unsearched": 0,
+      "recorded": 68,
+      "changes": []
+    },
+    "codex-rc7.jsonl": {
+      "sha256": "cd269d4ab84b4cee67b5726ed5dc54aca9e42ecea888199e1e4e8d7df18bf8c2",
+      "reference": "0dbf85bb21341f3eabef0f660b701663786336f0b88e286ee8e46832cf10ee0d",
+      "calls": 77,
+      "lists": 77,
+      "differences_before_this_change": 2,
+      "original": 73,
+      "before": 75,
+      "after": 75,
+      "gained": 0,
+      "lost": 0,
+      "rank_drops": 0,
+      "first_before": 75,
+      "first_after": 75,
+      "steps": 75,
+      "unsearched": 0,
+      "recorded": 73,
+      "changes": []
+    }
+  }
+}

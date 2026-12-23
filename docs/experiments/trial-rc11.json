@@ -1,0 +1,22 @@
+{
+  "measurement": "automation",
+  "image": true,
+  "trial_sha256": "256fdb3e2709cf7bc2e416e596e6833cf0f2367fe377e4a25867a566fe3dba08",
+  "archive": true,
+  "runs": [
+    {
+      "ready_seconds": 5.913,
+      "client": "stdio",
+      "issue_seconds": 6.796,
+      "both_seconds": 6.845
+    },
+    {
+      "ready_seconds": 6.683,
+      "configuration": "trial_launcher",
+      "client": "codex-cli 0.177.3",
+      "issue_seconds": 7.973,
+      "both_seconds": 8.018,
+      "restart_and_query_seconds": 8.797
+    }
+  ]
+}

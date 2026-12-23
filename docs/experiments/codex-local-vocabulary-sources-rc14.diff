@@ -1,0 +1,707 @@
+--- a/tests/codex_argument_check.py
++++ b/tests/codex_argument_check.py
+@@ -21,8 +21,8 @@
+ )
+ 
+ 
+-def observe(gateway, sidecar, *, capability="run"):
+-    """Keep only the requested synthetic tool signature. No request bodies leave memory."""
++def observe(gateway, sidecar):
++    """Keep the synthetic run signature only. No request bodies leave memory."""
+     definitions = []
+     initial = codex_discovery.initial
+ 
+@@ -30,7 +30,7 @@
+         checked = initial(request, inline=inline)
+         tools, names = flatten(request["tools"])
+         definitions.extend(
+-            t for t in tools if names[t["function"]["name"]] == (BENCH, capability)
++            t for t in tools if names[t["function"]["name"]] == (BENCH, "run")
+         )
+         return checked
+ 
+--- a/tests/codex_fixture_replay.py
++++ b/tests/codex_fixture_replay.py
+@@ -54,22 +54,14 @@
+     with tempfile.TemporaryDirectory() as tmp, contextlib.ExitStack() as stack:
+         term_test = rows[0]["suite"] == "vocabulary"
+         aliases = vocabulary.aliases(ALIASES) if term_test else ALIASES
+-        resources = (
+-            vocabulary.resources_for(rows[0]["inputs"], ALIASES) if term_test else None
+-        )
+         routes = setup(
+-            Path(tmp),
+-            stack,
+-            sidecar,
+-            action_aliases=aliases,
+-            gateway_binary=binary,
+-            resources=resources,
++            Path(tmp), stack, sidecar, action_aliases=aliases, gateway_binary=binary
+         )
+         direct, tools = routes["direct"]
+         side = routes["sidecar"][0]
+         catalog = {t["name"]: [t["description"], t["inputSchema"]] for t in tools}
+         if term_test:
+-            vocabulary.verify_aliases(tools, ALIASES, resources)
++            vocabulary.verify_aliases(tools, ALIASES)
+             if fingerprint(catalog) != rows[0]["inputs"]["catalog"]:
+                 raise ValueError("catalog differs from recorded experiment")
+         replies = {}
+--- a/tests/codex_local.py
++++ b/tests/codex_local.py
+@@ -147,20 +147,16 @@
+     }
+ 
+ 
+-def instructions(inline_guide, *, step_resources=False):
+-    if step_resources and inline_guide:
+-        raise ValueError("choose a single guide")
+-    if not inline_guide and not step_resources:
++def instructions(inline_guide):
++    if not inline_guide:
+         return GUIDE
+-    filename = "step.md" if step_resources else "inline.md"
+-    path = Path(__file__).resolve().parents[1] / "examples/codex" / filename
++    path = Path(__file__).resolve().parents[1] / "examples/codex/inline.md"
+     return GUIDE + "\n" + path.read_text()
+ 
+ 
+ def run(args, pinned, root, out):
+     suite = "vocabulary" if args.vocabulary else "fresh"
+     aliases = vocabulary.aliases(ALIASES) if args.vocabulary else ALIASES
+-    resources = vocabulary.RESOURCES if args.step_resources else None
+     first = None
+     # Keep generated directory paths constant within a trial, no session sharing.
+     for trial in range(1, 4):
+@@ -175,7 +171,6 @@
+                 pinned.sidecar,
+                 action_aliases=aliases,
+                 gateway_binary=pinned.gateway,
+-                resources=resources,
+             )
+             catalog = {
+                 t["name"]: (t["description"], t["inputSchema"])
+@@ -183,8 +178,8 @@
+             }
+             inputs = pinned.inputs(catalog)
+             if args.vocabulary:
+-                vocabulary.verify_aliases(routes["direct"][1], ALIASES, resources)
+-                inputs["vocabulary"] = vocabulary.fingerprint(ALIASES, resources)
++                vocabulary.verify_aliases(routes["direct"][1], ALIASES)
++                inputs["vocabulary"] = vocabulary.fingerprint(ALIASES)
+             if first is not None and inputs != first:
+                 raise ValueError("catalog changed between local trials")
+             first = inputs
+@@ -203,7 +198,6 @@
+                 )
+                 for task, prompt in enumerate(tasks):
+                     with endpoint(args.port, trial, expected) as server:
+-                        server.compare_inputs = args.step_resources
+                         outcome = invoke(
+                             mode,
+                             folder,
+@@ -213,10 +207,6 @@
+                             server,
+                         )
+                         row = result(server, *outcome)
+-                        if args.step_resources:
+-                            row["outside_sha256"] = getattr(
+-                                server, "comparison_hash", None
+-                            )
+                     row.update(
+                         mode=mode,
+                         trial=trial,
+@@ -253,26 +243,16 @@
+         action="store_true",
+         help="Use the fixed vocabulary tasks and aliases",
+     )
+-    guides = p.add_mutually_exclusive_group()
+-    guides.add_argument(
++    p.add_argument(
+         "--inline-guide",
+         action="store_true",
+         help="Append examples/codex/inline.md to both clients",
+     )
+-    guides.add_argument(
+-        "--step-resources",
+-        action="store_true",
+-        help="Use the sequential lookup guide and fixed resource aliases on both paths",
+-    )
+     args = p.parse_args()
+-    if args.step_resources and not args.vocabulary:
+-        p.error("--step-resources requires --vocabulary")
+     with tempfile.TemporaryDirectory() as tmp, args.output.open("x") as out:
+         root = Path(tmp)
+         guide = root / "lookup.md"
+-        guide.write_text(
+-            instructions(args.inline_guide, step_resources=args.step_resources)
+-        )
++        guide.write_text(instructions(args.inline_guide))
+         with snapshot(args.gateway, args.sidecar, guide) as pinned:
+             run(args, pinned, root, out)
+ 
+--- a/tests/codex_local_report.py
++++ b/tests/codex_local_report.py
+@@ -2,7 +2,6 @@
+ 
+ import argparse
+ import json
+-import re
+ from collections import Counter
+ from pathlib import Path
+ 
+@@ -11,8 +10,6 @@
+ from codex_paired_report import MODES, TASKS, TRIALS, report, validate
+ from codex_report import score
+ from codex_snapshot import sha
+-from replay_search import ALIASES
+-from vocabulary_cases import resources_for
+ 
+ 
+ def contribution(row):
+@@ -85,18 +82,7 @@
+     if not result.get("inputs", {}).get("instructions"):
+         raise ValueError("missing pinned inputs")
+     if vocabulary:
+-        resources = resources_for(result["inputs"], ALIASES)
+-        if resources:
+-            guides = {sha(instructions(False, step_resources=True).encode()): False}
+-            if any(
+-                not isinstance(r.get("outside_sha256"), str)
+-                or not re.fullmatch("[0-9a-f]{64}", r["outside_sha256"])
+-                for r in rows
+-            ):
+-                raise ValueError("missing first request fingerprint")
+-            result["step_resources"] = resources
+-        else:
+-            guides = {sha(instructions(on).encode()): on for on in (False, True)}
++        guides = {sha(instructions(on).encode()): on for on in (False, True)}
+         digest = result["inputs"]["instructions"]
+         if digest not in guides:
+             raise ValueError("unexpected local lookup instructions")
+@@ -117,18 +103,10 @@
+         )
+     reductions = []
+     for t in TRIALS:
+-        seen = set()
+         for task in (0, *TASKS):
+             d, s = (data[t, m, task] for m in MODES)
+-            if d["initial"]["without_bench"] != s["initial"]["without_bench"] or (
+-                result.get("step_resources")
+-                and d["outside_sha256"] != s["outside_sha256"]
+-            ):
++            if d["initial"]["without_bench"] != s["initial"]["without_bench"]:
+                 raise ValueError("paired first inputs differ outside bench tools")
+-            if result.get("step_resources"):
+-                if d["outside_sha256"] in seen:
+-                    raise ValueError("reused first request fingerprint within trial")
+-                seen.add(d["outside_sha256"])
+             direct, sidecar = (costs[t, m, task] for m in MODES)
+             reductions.append((direct - sidecar) / direct)
+     result["tool_definition_tokens"] = {
+--- a/tests/codex_local_transport.py
++++ b/tests/codex_local_transport.py
+@@ -1,6 +1,5 @@
+ """Local-only Codex Responses to llama-server chat adapter for the read-only fixture."""
+ 
+-import hashlib
+ import json
+ 
+ from codex_discovery import Endpoint, LocalResponses, inline_inventory
+@@ -108,10 +107,6 @@
+         without = [
+             t for t in state.tools if state.names[t["function"]["name"]][0] != BENCH
+         ]
+-        if getattr(state, "compare_inputs", False):
+-            # Keep the real first input private. Include all other client tools.
+-            body = json.dumps([messages, without], ensure_ascii=False).encode()
+-            state.comparison_hash = hashlib.sha256(body).hexdigest()
+         state.baseline = tokens(state.port, messages, without)
+         state.template = tokens(state.port, messages, state.tools)
+     output = post(
+--- a/tests/codex_read_study.py
++++ b/tests/codex_read_study.py
+@@ -10,12 +10,12 @@
+ from codex_read_cost import compare, load, segment
+ from codex_report import score
+ from codex_snapshot import GUIDE, digest
+-from eval_fixture import SUITES
++from eval_fixture import FRESH
+ 
+ 
+ def visibility(row):
+     """Describe what had been returned before each step, independent of search intent."""
+-    targets = SUITES[row["suite"]][row["task"] - 1][2].split()
++    targets = FRESH[row["task"] - 1][2].split()
+     trace = row["trace"]
+     result = Counter()
+     returned, early, attempted = set(), set(), set()
+--- a/tests/codex_snapshot.py
++++ b/tests/codex_snapshot.py
+@@ -83,10 +83,11 @@
+     fields = {"gateway", "sidecar", "instructions", "client", "catalog"}
+     if vocabulary:
+         from replay_search import ALIASES
+-        from vocabulary_cases import resources_for
++        from vocabulary_cases import fingerprint
+ 
+         fields.add("vocabulary")
+-        resources_for(inputs, ALIASES)
++        if inputs.get("vocabulary") != fingerprint(ALIASES):
++            raise ValueError("different tasks or aliases")
+     if set(inputs) != fields:
+         raise ValueError("incomplete experiment inputs")
+     if not isinstance(inputs["client"], str) or not inputs["client"].strip():
+--- a/tests/eval_fixture.py
++++ b/tests/eval_fixture.py
+@@ -258,15 +258,7 @@
+             return tools
+ 
+ 
+-def setup(
+-    root,
+-    stack,
+-    sidecar=None,
+-    *,
+-    action_aliases=None,
+-    gateway_binary=None,
+-    resources=None,
+-):
++def setup(root, stack, sidecar=None, *, action_aliases=None, gateway_binary=None):
+     server = stack.enter_context(ThreadingHTTPServer(("127.0.0.1", 0), Fixture))
+     server.sessions = set()
+     threading.Thread(target=server.serve_forever, daemon=True).start()
+@@ -282,14 +274,9 @@
+         }
+         for name in DOMAINS
+     }
+-    if resources and (action_aliases is None or resources.keys() - sources.keys()):
+-        raise ValueError("expected known sources and an action vocabulary")
+     if action_aliases is not None:
+-        for source, spec in sources.items():
+-            extra = [resources[source]] if resources and source in resources else []
+-            spec["aliases"] = {
+-                op: terms + extra for op, terms in action_aliases.items()
+-            }
++        for spec in sources.values():
++            spec["aliases"] = action_aliases
+     allowed = [s + "." + op for s in DOMAINS for op in OPS]
+     config.write_text(
+         json.dumps(
+--- a/tests/log_search.py
++++ b/tests/log_search.py
+@@ -76,13 +76,6 @@
+         write()
+         gateway = start(path, directory, DEMO_LOG_AUTH=auth)
+         stack.callback(stop, gateway)
+-        # Drain while the gateway runs. SIGTERM can otherwise interrupt the
+-        # async writer mid-record, or the subprocess can fill its stderr pipe.
+-        lines = []
+-        reader = threading.Thread(
+-            target=lines.extend, args=(gateway.stderr,), daemon=True
+-        )
+-        reader.start()
+         dev = Client(directory, "developer").initialize()
+         guest = Client(directory, "guest").initialize()
+         assert not guest.tools()
+@@ -159,23 +152,10 @@
+         cfg["roles"]["dev"]["allow"] = []
+         write()
+         eventually(lambda: not dev.tools())
+-        revoked = dev.call("logs.query", service="billing")
+-        assert revoked["error_type"] == "denied"
++        assert dev.call("logs.query", service="billing")["error_type"] == "denied"
+         assert len(calls) == before
+-
+-        def final_record():
+-            return any(
+-                json.loads(line).get("event", {}).get("request_id")
+-                == revoked["request_id"]
+-                for line in reversed(lines[:])
+-                if line.startswith("{") and line.endswith("\n")
+-            )
+-
+-        eventually(final_record)
+         stop(gateway)
+-        reader.join(timeout=4)
+-        assert not reader.is_alive()
+-        audit = "".join(lines)
++        audit = gateway.stderr.read()
+         records = [
+             json.loads(line) for line in audit.splitlines() if line.startswith("{")
+         ]
+--- a/tests/oidc_fixture.py
++++ b/tests/oidc_fixture.py
+@@ -34,7 +34,7 @@
+     return b64(hashlib.sha256(value.encode()).digest())
+ 
+ 
+-def tls_context(root, names=("localhost",)):
++def tls_context(root):
+     now = dt.datetime.now(dt.UTC)
+ 
+     def certificate(name, issuer, key, signer, is_ca):
+@@ -50,8 +50,7 @@
+                 x509.BasicConstraints(ca=is_ca, path_length=None), critical=True
+             )
+             .add_extension(
+-                x509.SubjectAlternativeName([x509.DNSName(n) for n in names]),
+-                critical=False,
++                x509.SubjectAlternativeName([x509.DNSName("localhost")]), critical=False
+             )
+             .add_extension(
+                 x509.ExtendedKeyUsage([x509.oid.ExtendedKeyUsageOID.SERVER_AUTH]),
+@@ -137,12 +136,8 @@
+                 )
+             else:
+                 code = secrets.token_urlsafe(30)
+-                claims = {"sub": self.server.account}
+-                claims.update(getattr(self.server, "extra_claims", {}))
+-                if getattr(self.server, "wrong_realm", False):
+-                    claims["iss"] = issuer + "-other"
+                 self.server.codes[code] = dict(
+-                    params, claims=claims, wrong_signature=False
++                    params, claims={"sub": self.server.account}, wrong_signature=False
+                 )
+                 response["code"] = code
+             query = urlencode(response)
+@@ -198,7 +193,6 @@
+             else rsa.generate_private_key(public_exponent=65537, key_size=2048)
+         )
+         signature = signer.sign(jwt.encode(), padding.PKCS1v15(), hashes.SHA256())
+-        self.server.signed_count = getattr(self.server, "signed_count", 0) + 1
+         self.server.last_id = jwt + "." + b64(signature)
+         self.reply(
+             {
+@@ -368,9 +362,9 @@
+ 
+ 
+ @contextlib.contextmanager
+-def provider(root, *, port=0, handler=IdentityHandler, names=("localhost",)):
+-    with ThreadingHTTPServer(("127.0.0.1", port), handler) as idp:
+-        idp.socket = tls_context(root, names).wrap_socket(idp.socket, server_side=True)
++def provider(root):
++    with ThreadingHTTPServer(("127.0.0.1", 0), IdentityHandler) as idp:
++        idp.socket = tls_context(root).wrap_socket(idp.socket, server_side=True)
+         idp.issuer = f"https://localhost:{idp.server_port}/realms/demo"
+         idp.secret = secrets.token_urlsafe(32)
+         idp.key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+--- a/tests/tenant_app.py
++++ b/tests/tenant_app.py
+@@ -109,18 +109,15 @@
+ 
+ 
+ class App:
+-    def __init__(self, root, stack, live, attempt, *, simulation=None):
+-        if simulation is not None and (live is not None or attempt.interactive):
+-            raise ValueError("a simulation cannot use a tenant or interactive evidence")
++    def __init__(self, root, stack, live):
+         self.root = root
+         self.live = live
+-        self.simulation = simulation
+         if live:
+             if live.is_relative_to(ROOT) or not sys.stdin.isatty():
+                 raise ValueError("interactive terminal required")
+             settings = json.loads((live / "settings.json").read_text())
+             issuer, oidc = registration(settings)
+-            self.provider = attempt.provider = settings["provider"]
++            self.provider = settings["provider"]
+             self.subjects = {k: settings[k] for k in ("member", "guest")}
+             self.proxy = server(stack, Observe, settings["port"])
+             self.idp = SimpleNamespace(issuer=issuer)
+@@ -128,14 +125,9 @@
+             self.provider = "loopback"
+             self.subjects = {"member": "member", "guest": "guest"}
+             self.proxy = server(stack, Observe)
+-            if simulation is None:
+-                self.idp = stack.enter_context(provider(root))
+-            else:
+-                self.idp = simulation.start(stack, root)
+-                self.provider = simulation.name
++            self.idp = stack.enter_context(provider(root))
+             shim(root)
+ 
+-        attempt.stage = "localhost_tls"
+         tls = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+         certs = live or root
+         self.ca = certs / "ca.pem"
+@@ -152,7 +144,6 @@
+             if not self.idp.secret:
+                 raise ValueError("empty client secret")
+ 
+-        attempt.stage = "gateway_startup"
+         self.routes = TeamRoutes(stack, root, self.idp.issuer, self.subjects["member"])
+ 
+         def configure(cfg):
+@@ -161,8 +152,6 @@
+                 cfg["team"].update(oidc=oidc, client_id=settings["client_id"])
+                 # The localhost CA is for the test reverse proxy only.
+                 del cfg["team"]["ca_file"]
+-            elif simulation is not None:
+-                cfg["team"]["oidc"] = simulation.oidc
+ 
+         self.team = self.proxy.team = Team(
+             root, self.idp, self.origin, configure=configure
+@@ -190,12 +179,9 @@
+             input(
+                 f"{route}: select the isolated {role} account. Press Enter to launch the browser. "
+             )
+-        elif self.simulation is not None:
+-            self.simulation.choose(self.idp, role)
+         else:
+             self.idp.account = role
+-            self.idp.wrong_realm = role == "wrong_realm"
+-            self.idp.reject = "access_denied" if role == "foreign" else None
++            self.idp.reject = None if role in self.subjects else "access_denied"
+ 
+     def direct(self, role):
+         self.choose(role, "direct")
+--- a/tests/tenant_login.py
++++ b/tests/tenant_login.py
+@@ -2,6 +2,8 @@
+ 
+ import argparse
+ import contextlib
++import json
++import os
+ import tempfile
+ import time
+ from pathlib import Path
+@@ -9,11 +11,9 @@
+ from sidecar import Sidecar, eventually
+ from team import Direct
+ from tenant_app import App
+-from tenant_evidence import Attempt, execute
+ 
+ 
+-def exercise(app, side, attempt):
+-    attempt.stage = "unauthenticated"
++def exercise(app, side):
+     team, routes, proxy = app.team, app.routes, app.proxy
+     Direct(team).send("initialize", expected=401)
+     assert side.call("doctor")["error_type"] == "login_required"
+@@ -28,21 +28,14 @@
+             assert response.get("error_type") == "login_denied"
+             assert side.call("doctor")["error_type"] == "login_required"
+ 
+-    attempt.stage = "member_direct"
+     grant = app.direct("member")
+     dev = Direct(team, grant["access_token"]).initialize()
+     eventually(lambda: len(dev.tools()) == 2)
+     routes.workflow(dev.call)
+-    attempt.stage = "member_sidecar"
+     login("member")
+     routes.workflow(side.run)
+     previous = proxy.grants.count("refresh_token")
+-    attempt.stage = "wait_for_expiry"
+-    started = time.monotonic()
+     time.sleep(team.config_data["team"]["access_seconds"] + 0.25)
+-    waited = time.monotonic() - started
+-    attempt.stage = "refresh_direct"
+-    started = time.monotonic()
+     dev.send("tools/list", expected=401)
+     refreshed = team.request(
+         "POST",
+@@ -57,71 +50,39 @@
+     assert refreshed["refresh_token"] != grant["refresh_token"]
+     dev.headers["Authorization"] = "Bearer " + refreshed["access_token"]
+     routes.workflow(dev.call)
+-    direct_seconds = time.monotonic() - started
+-    attempt.stage = "refresh_sidecar"
+-    started = time.monotonic()
+     routes.workflow(side.run)
+-    side_seconds = time.monotonic() - started
+     assert len(set(proxy.sessions)) == 1 and len(proxy.sessions) == 4
+     assert proxy.grants.count("refresh_token") == previous + 1
+ 
+-    attempt.stage = "revocation"
+     routes.revoke(dev, side)
+-    attempt.stage = "faults"
+     routes.faults(dev, side)
+     assert len(set(proxy.sessions)) == 1
+-    attempt.stage = "guest_direct"
+     visitor = app.direct("guest")
+     guest = Direct(team, visitor["access_token"]).initialize()
+     assert not guest.tools()
+     routes.deny(guest.call, app.subjects["guest"])
+-    attempt.stage = "guest_sidecar"
+     login("guest")
+     assert side.call("doctor")["visible_tools"] == 0
+     assert proxy.revocations == 1
+     routes.deny(side.run, app.subjects["guest"])
+     assert proxy.sessions[0] != proxy.sessions[-1]
+ 
+-    # The local issuer exercises both paths. Cloud tenants must be observed
+-    # independently and never inherit an outcome from the synthetic issuer.
+-    rejected = {
+-        "google": ("foreign", "personal"),
+-        "entra": ("foreign",),
+-        "loopback": ("foreign", "wrong_realm"),
+-    }
+-    roles = rejected[app.provider]
+-    if app.simulation is not None:
+-        roles += app.simulation.additional_rejections
+-    for role in roles:
+-        for route in ("direct", "sidecar"):
+-            attempt.stage = f"reject_{role}_{route}"
+-            last = len(proxy.callbacks)
+-            issued = list(proxy.grants)
+-            calls = proxy.calls
+-            if not app.live:
+-                signed = app.idp.signed_count
+-            if route == "direct":
+-                assert app.direct(role) is None
+-            else:
+-                login(role)
+-            assert calls == proxy.calls and proxy.grants == issued
+-            assert len(proxy.callbacks) == last + 1
+-            outcome = proxy.callbacks[last]
+-            if not app.live:
+-                # A denial before exchange and rejection of a signed claim
+-                # exercise different paths. Neither may produce a client grant.
+-                exchange = (
+-                    role != "provider_denied"
+-                    if app.simulation is not None
+-                    else role == "wrong_realm"
+-                )
+-                assert outcome == ("code" if exchange else "provider_error")
+-                assert app.idp.signed_count == signed + int(exchange)
+-            attempt.rejection(role, route, outcome)
+-    attempt.stage = "audit"
++    rejected = {}
++    for role in ["foreign", "personal"] if app.provider == "google" else ["foreign"]:
++        last = len(proxy.callbacks)
++        issued = list(proxy.grants)
++        calls = proxy.calls
++        assert app.direct(role) is None
++        login(role)
++        assert calls == proxy.calls and proxy.grants == issued
++        outcomes = proxy.callbacks[last:]
++        assert len(outcomes) == 2 and set(outcomes) <= {"provider_error", "code"}
++        rejected[role] = dict(zip(["direct", "sidecar"], outcomes, strict=True))
+     assert not app.receiver.failed.is_set() and not proxy.failed.is_set()
+     routes.verify()
+     return {
++        "measurement": "interactive_tenant" if app.live else "loopback_simulation",
++        "provider": app.provider,
+         "unauthenticated_rejections": 2,
+         "member_refresh_same_session": ["direct", "sidecar"],
+         "revocation_sync_seconds": routes.reload_seconds,
+@@ -129,20 +90,15 @@
+         "unauthorized_dispatches": 0,
+         "one_shot_timeouts": len(routes.slow),
+         "verified_dispatches": sum(routes.expected.values()),
+-        "expiry_wait_seconds": round(waited, 3),
+-        "refresh_and_query_seconds": {
+-            "direct": round(direct_seconds, 3),
+-            "sidecar": round(side_seconds, 3),
+-        },
++        "rejected_login_callback": rejected,
+     }
+ 
+ 
+-def run(attempt: Attempt, live=None, binary=None, *, simulation=None):
++def run(live=None, binary=None):
+     if not __debug__:
+         raise RuntimeError("requires assertions")
+     with tempfile.TemporaryDirectory() as tmp, contextlib.ExitStack() as stack:
+-        app = App(Path(tmp), stack, live, attempt, simulation=simulation)
+-        attempt.stage = "sidecar_startup"
++        app = App(Path(tmp), stack, live)
+         side = Sidecar(
+             stack,
+             None,
+@@ -157,12 +113,7 @@
+             env=app.environment(),
+             timeout=195 if live else 12,
+         )
+-        metrics = exercise(app, side, attempt)
+-        if simulation is not None:
+-            attempt.stage = "verify_simulation"
+-            metrics.update(simulation.verify(app.idp, attempt))
+-        attempt.stage = "cleanup"
+-        return metrics
++        return exercise(app, side)
+ 
+ 
+ if __name__ == "__main__":
+@@ -175,11 +126,22 @@
+     parser.add_argument("--sidecar", type=Path)
+     parser.add_argument("--output", type=Path)
+     args = parser.parse_args()
+-
+-    def operation(attempt):
+-        live = (
+-            args.isolated_tenant.resolve(strict=True) if args.isolated_tenant else None
+-        )
+-        return run(attempt, live, args.sidecar)
+-
+-    execute(operation, bool(args.isolated_tenant), args.output)
++    if args.output and args.output.exists():
++        parser.error("choose a new result file")
++    if args.isolated_tenant:
++        try:
++            result = run(args.isolated_tenant.resolve(strict=True), args.sidecar)
++        except (Exception, KeyboardInterrupt) as error:  # noqa: BLE001 - redact live exceptions
++            # Never dump callback parameters, subject names or paths from a real registration.
++            raise SystemExit(
++                "Tenant test incomplete: " + type(error).__name__
++            ) from None
++    else:
++        result = run(binary=args.sidecar)
++    data = json.dumps(result, indent=2)
++    if args.output:
++        with open(
++            args.output, "x", opener=lambda name, flags: os.open(name, flags, 0o600)
++        ) as out:
++            print(data, file=out)
++    print(data)
+--- a/tests/vocabulary_cases.py
++++ b/tests/vocabulary_cases.py
+@@ -5,9 +5,6 @@
+ 
+ # Same domain-independent additions as the pre-existing alias transfer study.
+ ADDITIONS = {"errors": ["故障", "报错"], "owner": ["维护人"]}
+-# Keep the two resource synonyms tested by the rc.14 replay separate from
+-# the ambiguous ticket alias and from the original action-only experiment.
+-RESOURCES = {"releases": "version", "packages": "pkg"}
+ 
+ VOCABULARY = [
+     ("exact", "Check tasks.notes for TODO-3201.", "tasks.notes", "TODO-3201"),
+@@ -102,32 +99,15 @@
+     return base | {op: base[op] + values for op, values in ADDITIONS.items()}
+ 
+ 
+-def fingerprint(base, resources=None):
++def fingerprint(base):
+     data = {"aliases": aliases(base), "cases": VOCABULARY}
+-    if resources:
+-        data["resources"] = resources
+     return hashlib.sha256(json.dumps(data, sort_keys=True).encode()).hexdigest()
+ 
+ 
+-def resources_for(inputs, base):
+-    digest = inputs.get("vocabulary")
+-    if digest == fingerprint(base):
+-        return None
+-    if digest == fingerprint(base, RESOURCES):
+-        return RESOURCES
+-    raise ValueError("different tasks or aliases")
+-
+-
+-def verify_aliases(tools, base, resources=None):
++def verify_aliases(tools, base):
+     expected = aliases(base)
+-    resources = resources or {}
+-    seen = set()
+     for tool in tools:
+-        source, op = tool["name"].split(".", 1)
+-        seen.add(source)
+-        extra = [resources[source]] if source in resources else []
++        op = tool["name"].split(".", 1)[1]
+         observed = tool.get("_meta", {}).get("gatefinch/aliases")
+-        if op not in expected or observed != expected[op] + extra:
++        if op not in expected or observed != expected[op]:
+             raise ValueError("unexpected aliases in authorized catalog")
+-    if resources.keys() - seen:
+-        raise ValueError("missing resource source")

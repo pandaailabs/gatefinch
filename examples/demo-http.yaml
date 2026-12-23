@@ -1,0 +1,13 @@
+version: 1
+sources:
+  logs:
+    backend:
+      kind: logs
+      path_env: GATEFINCH_LOG_PATH
+roles:
+  developer:
+    members: [{issuer: demo, subject: developer}]
+    allow: [logs.tail]
+  guest:
+    members: [{issuer: demo, subject: guest}]
+    allow: []

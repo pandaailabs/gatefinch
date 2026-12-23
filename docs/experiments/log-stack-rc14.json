@@ -1,0 +1,343 @@
+{
+  "version": "0.0.1-rc.14",
+  "environment": {
+    "host": "macOS arm64",
+    "guest": "Debian 12.15 arm64",
+    "gateway_and_sidecar": "linux amd64 under qemu-x86_64 7.2.22",
+    "log_servers": "linux arm64",
+    "loopback_only": true,
+    "meter": "local HTTP forwarding counters",
+    "model_turns": 0,
+    "external_tenant": false
+  },
+  "inputs": {
+    "binary_sha256": {
+      "gatefinch": "0a5aeabb377469857b32a61da43bf4fa4af178694972b9b6a58ea2d28ae26a8a",
+      "gatefinch-sidecar": "48e9f4e333da89173435cdb2e7407524c73f00332e5db91dee417763ab72cc6f"
+    },
+    "image_id": "793dffe2174fea7fa03b2b059185653e70bb2d8b25ce8af8befb6a37bc147785",
+    "manifest_sha256": "ab0e26200986f06d4e5a6aee1987ca08ec63c056bb7b58cc782191ae5aae13c4",
+    "fixture_base_archive_sha256": "d6bb8187121d622dd036de06521c69a5831d0b40c57578c24efc5cbd7cbddbdd",
+    "store_archives": {
+      "loki-linux-arm64.zip": {
+        "sha256": "d298898ecc1452337db75a5eef71250a541d1d18b8277730ce5987920ec8d1e3"
+      },
+      "elasticsearch-8.17.4-linux-aarch64.tar.gz": {
+        "sha512": "02ea7bb535b64f198659566a607380212a232b9d9cb7e3bcc1c9e7d394d68798cea938779de87d88ddf78cb06b700816d429509e468faf5768ce4bfb139576f7"
+      },
+      "opensearch-min-2.19.9-linux-arm64.tar.gz": {
+        "sha512": "7aa8927faf2d81167c4af6fd85ed7aa554b4c752ab1cda3da4dee47cb3612c9548fcbcc6c4e7c69367b34108158d4106a14d741d03fd3d847733690474e284de"
+      }
+    }
+  },
+  "preflight": [
+    {
+      "scope": "loki + opensearch setup",
+      "outcome": "HTTP 400 creating existing index after bulk upload",
+      "correction": "apply explicit mappings before bulk ingestion"
+    },
+    {
+      "scope": "namespace guard",
+      "outcome": "stopped before running suite",
+      "correction": "inspect interfaces in process network namespace"
+    }
+  ],
+  "runs": [
+    {
+      "measurement": "disposable_log_servers",
+      "versions": {
+        "loki": "3.7.11",
+        "elasticsearch": "8.17.4",
+        "opensearch": "2.19.9"
+      },
+      "revocation_sync_seconds": 0.06,
+      "metrics": {
+        "requests": 52,
+        "success_pct": 61.54,
+        "identity_mean_pct": 36.36,
+        "by_subject": {
+          "developer": {
+            "ok": 32,
+            "invalid_arguments": 6,
+            "denied": 4,
+            "unavailable": 2
+          },
+          "guest": {
+            "denied": 8
+          }
+        },
+        "by_tool": {
+          "archive.query": {
+            "ok": 8,
+            "denied": 2,
+            "invalid_arguments": 2
+          },
+          "archive.services": {
+            "ok": 2
+          },
+          "index.query": {
+            "ok": 8,
+            "denied": 2,
+            "invalid_arguments": 2
+          },
+          "index.services": {
+            "ok": 2
+          },
+          "journal.query": {
+            "ok": 10,
+            "denied": 8,
+            "invalid_arguments": 2,
+            "unavailable": 2
+          },
+          "journal.services": {
+            "ok": 2
+          }
+        },
+        "by_path": {
+          "direct": {
+            "ok": 16,
+            "denied": 6,
+            "invalid_arguments": 3,
+            "unavailable": 1
+          },
+          "sidecar": {
+            "ok": 16,
+            "denied": 6,
+            "invalid_arguments": 3,
+            "unavailable": 1
+          }
+        },
+        "by_stage": {
+          "authorization": {
+            "denied": 12
+          },
+          "tool": {
+            "ok": 32,
+            "invalid_arguments": 6,
+            "unavailable": 2
+          }
+        },
+        "latency_ms": {
+          "p50": 17.69,
+          "p95": 58.06
+        },
+        "timeouts": 0
+      },
+      "meter": {
+        "journal": {
+          "requests": 10,
+          "ok": 8,
+          "connection_refused": 2
+        },
+        "replacement": {
+          "requests": 2,
+          "ok": 2,
+          "connection_refused": 0
+        },
+        "index": {
+          "requests": 8,
+          "ok": 8,
+          "connection_refused": 0
+        },
+        "archive": {
+          "requests": 8,
+          "ok": 8,
+          "connection_refused": 0
+        }
+      },
+      "audits_verified": 52,
+      "wide_results": {
+        "journal": {
+          "direct": {
+            "bytes": 13641,
+            "rows": 4
+          },
+          "sidecar": {
+            "bytes": 13641,
+            "rows": 4
+          }
+        },
+        "index": {
+          "direct": {
+            "bytes": 13641,
+            "rows": 4
+          },
+          "sidecar": {
+            "bytes": 13641,
+            "rows": 4
+          }
+        },
+        "archive": {
+          "direct": {
+            "bytes": 13641,
+            "rows": 4
+          },
+          "sidecar": {
+            "bytes": 13641,
+            "rows": 4
+          }
+        }
+      },
+      "inputs_sha256": {
+        "target/debug/gatefinch": "0a5aeabb377469857b32a61da43bf4fa4af178694972b9b6a58ea2d28ae26a8a",
+        "target/debug/gatefinch-sidecar": "48e9f4e333da89173435cdb2e7407524c73f00332e5db91dee417763ab72cc6f",
+        "examples/logs.yaml": "3e9616213235a483ac5bb63ffb528a9fb46210aed7c277e663476970f808eb53",
+        "examples/indexed-logs.yaml": "945f0b64306c1e9d3c7c9b66b7348c331d1ead02b5d018694639c889ce325c6c",
+        "tests/log_live.py": "4f0d340b6440ed18787265f8bfe6c06427cae225d1ff9b1e6285d4a43fca863d",
+        "tests/log_stack.py": "8337e84eb07085eb947c64392762e0e885f1abc4db998dde652e532e3d444e58",
+        "tests/log_stack_fixture.py": "5b0ba43a248e0ba23cb2f031b6d34d2c3f8cbbad2d6e44321be3cc7731e743c4",
+        "tests/sidecar.py": "952c683e6369a5b79546e341e3282637fb72cca2bc371f954a860a1eb1e9ff7d",
+        "tests/http_demo.py": "902ca7718f12b770b38906e3e868a7c4f07697547ac51916f9c8e07720cf0817",
+        "tests/request_metrics.py": "65946a814f071a70fe8d53ba5dd5753fe65d59fe3d0939a321af66b766402972"
+      }
+    },
+    {
+      "measurement": "disposable_log_servers",
+      "versions": {
+        "loki": "3.7.11",
+        "elasticsearch": "8.17.4",
+        "opensearch": "2.19.9"
+      },
+      "revocation_sync_seconds": 0.063,
+      "metrics": {
+        "requests": 52,
+        "success_pct": 61.54,
+        "identity_mean_pct": 36.36,
+        "by_subject": {
+          "developer": {
+            "ok": 32,
+            "invalid_arguments": 6,
+            "denied": 4,
+            "unavailable": 2
+          },
+          "guest": {
+            "denied": 8
+          }
+        },
+        "by_tool": {
+          "archive.query": {
+            "ok": 8,
+            "denied": 2,
+            "invalid_arguments": 2
+          },
+          "archive.services": {
+            "ok": 2
+          },
+          "index.query": {
+            "ok": 8,
+            "denied": 2,
+            "invalid_arguments": 2
+          },
+          "index.services": {
+            "ok": 2
+          },
+          "journal.query": {
+            "ok": 10,
+            "denied": 8,
+            "invalid_arguments": 2,
+            "unavailable": 2
+          },
+          "journal.services": {
+            "ok": 2
+          }
+        },
+        "by_path": {
+          "direct": {
+            "ok": 16,
+            "denied": 6,
+            "invalid_arguments": 3,
+            "unavailable": 1
+          },
+          "sidecar": {
+            "ok": 16,
+            "denied": 6,
+            "invalid_arguments": 3,
+            "unavailable": 1
+          }
+        },
+        "by_stage": {
+          "authorization": {
+            "denied": 12
+          },
+          "tool": {
+            "ok": 32,
+            "invalid_arguments": 6,
+            "unavailable": 2
+          }
+        },
+        "latency_ms": {
+          "p50": 13.91,
+          "p95": 51.03
+        },
+        "timeouts": 0
+      },
+      "meter": {
+        "journal": {
+          "requests": 10,
+          "ok": 8,
+          "connection_refused": 2
+        },
+        "replacement": {
+          "requests": 2,
+          "ok": 2,
+          "connection_refused": 0
+        },
+        "index": {
+          "requests": 8,
+          "ok": 8,
+          "connection_refused": 0
+        },
+        "archive": {
+          "requests": 8,
+          "ok": 8,
+          "connection_refused": 0
+        }
+      },
+      "audits_verified": 52,
+      "wide_results": {
+        "journal": {
+          "direct": {
+            "bytes": 13641,
+            "rows": 4
+          },
+          "sidecar": {
+            "bytes": 13641,
+            "rows": 4
+          }
+        },
+        "index": {
+          "direct": {
+            "bytes": 13641,
+            "rows": 4
+          },
+          "sidecar": {
+            "bytes": 13641,
+            "rows": 4
+          }
+        },
+        "archive": {
+          "direct": {
+            "bytes": 13641,
+            "rows": 4
+          },
+          "sidecar": {
+            "bytes": 13641,
+            "rows": 4
+          }
+        }
+      },
+      "inputs_sha256": {
+        "target/debug/gatefinch": "0a5aeabb377469857b32a61da43bf4fa4af178694972b9b6a58ea2d28ae26a8a",
+        "target/debug/gatefinch-sidecar": "48e9f4e333da89173435cdb2e7407524c73f00332e5db91dee417763ab72cc6f",
+        "examples/logs.yaml": "3e9616213235a483ac5bb63ffb528a9fb46210aed7c277e663476970f808eb53",
+        "examples/indexed-logs.yaml": "945f0b64306c1e9d3c7c9b66b7348c331d1ead02b5d018694639c889ce325c6c",
+        "tests/log_live.py": "4f0d340b6440ed18787265f8bfe6c06427cae225d1ff9b1e6285d4a43fca863d",
+        "tests/log_stack.py": "8337e84eb07085eb947c64392762e0e885f1abc4db998dde652e532e3d444e58",
+        "tests/log_stack_fixture.py": "5b0ba43a248e0ba23cb2f031b6d34d2c3f8cbbad2d6e44321be3cc7731e743c4",
+        "tests/sidecar.py": "952c683e6369a5b79546e341e3282637fb72cca2bc371f954a860a1eb1e9ff7d",
+        "tests/http_demo.py": "902ca7718f12b770b38906e3e868a7c4f07697547ac51916f9c8e07720cf0817",
+        "tests/request_metrics.py": "65946a814f071a70fe8d53ba5dd5753fe65d59fe3d0939a321af66b766402972"
+      }
+    }
+  ]
+}

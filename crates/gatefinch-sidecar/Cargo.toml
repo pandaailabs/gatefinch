@@ -1,0 +1,27 @@
+[package]
+name = "gatefinch-sidecar"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+gatefinch-http-client = { path = "../gatefinch-http-client" }
+axum = { version = "0.8", default-features = false, features = ["http1", "tokio", "query"] }
+sha2 = "0.10"
+base64 = "0.22"
+uuid = { version = "1", features = ["v4"] }
+futures-util = "0.3"
+sse-stream = "0.2"
+gatefinch-core = { path = "../gatefinch-core" }
+rmcp = { version = "=1.8.0", default-features = false, features = ["server","client","transport-io","transport-streamable-http-client-reqwest"] }
+reqwest = { version = "0.13", default-features = false, features = ["native-tls","form","json"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["rt-multi-thread","macros","fs","time","sync","net","process","io-util"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+security-framework = "3"
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"

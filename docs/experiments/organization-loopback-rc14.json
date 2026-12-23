@@ -1,0 +1,315 @@
+{
+  "version": "0.0.1-rc.14",
+  "real_google_or_entra_tenants_tested": 0,
+  "linux_amd64_release_qemu_user": {
+    "guest": "Debian 12.15",
+    "machine": "aarch64",
+    "python": "3.11.2",
+    "emulator": "qemu-x86_64 version 7.2.22 (Debian 1:7.2+dfsg-7+deb12u18+b3)",
+    "binary_sha256": {
+      "gatefinch": "0a5aeabb377469857b32a61da43bf4fa4af178694972b9b6a58ea2d28ae26a8a",
+      "gatefinch-sidecar": "48e9f4e333da89173435cdb2e7407524c73f00332e5db91dee417763ab72cc6f"
+    },
+    "scripts_sha256": {
+      "http_demo.py": "902ca7718f12b770b38906e3e868a7c4f07697547ac51916f9c8e07720cf0817",
+      "oidc_fixture.py": "12455e8bafea0087b0decc6024631a99e7cf3cbb25d19bb983ee784e2ffe3dad",
+      "organization_checks.py": "70af2722accc96e298636ddb2dbd91426e1ef9ad4506ada926423e8b9a5146b3",
+      "organization_loopback.py": "785e3a3dec3d8063de4e63a4f2b8fe6475ab12ea7e4d3537d4edd2aed3dbd536",
+      "organization_loopback.sh": "f98037cec336780a81a45310eaec14f034b7d13c463796ab3ce147a93b2706f5",
+      "sidecar.py": "952c683e6369a5b79546e341e3282637fb72cca2bc371f954a860a1eb1e9ff7d",
+      "team.py": "80d5f9fa4049c6fac99646ed3e3525ee9feff062ab72fcc3ca5fed66cdb8d0d2",
+      "team_routes.py": "2bb1888777988417335e29ec95d393a795f75fc8b3a992a65d20051a19365cd5",
+      "team_sidecar.py": "1589a1907fae312b6388652a17d07f5250040d3bf289e0f693fc50df7da5e8e3",
+      "tenant_app.py": "661274aef4cd3eadf7c259b052785c75f0fa215436382acd2a8b989991e21ba7",
+      "tenant_evidence.py": "a194bd5719e0c6d9c5f622877fce3088b788ec00cc50089ccc50989e1f9f3fa1",
+      "tenant_login.py": "9bbadff9f866b57efdb3b89419f9e0a82c89477476c4c431f5dce4b35ef3bab3"
+    },
+    "runs": [
+      {
+        "google": {
+          "measurement": "loopback_simulation",
+          "provider": "loopback",
+          "status": "completed",
+          "stage": "finished",
+          "elapsed_seconds": 21.727,
+          "rejected_login_callback": {
+            "foreign": {
+              "direct": "code",
+              "sidecar": "code"
+            },
+            "personal": {
+              "direct": "code",
+              "sidecar": "code"
+            },
+            "wrong_issuer": {
+              "direct": "code",
+              "sidecar": "code"
+            },
+            "wrong_audience": {
+              "direct": "code",
+              "sidecar": "code"
+            },
+            "provider_denied": {
+              "direct": "provider_error",
+              "sidecar": "provider_error"
+            }
+          },
+          "unauthenticated_rejections": 2,
+          "member_refresh_same_session": [
+            "direct",
+            "sidecar"
+          ],
+          "revocation_sync_seconds": 0.14,
+          "audited_denials": 4,
+          "unauthorized_dispatches": 0,
+          "one_shot_timeouts": 2,
+          "verified_dispatches": 18,
+          "expiry_wait_seconds": 12.26,
+          "refresh_and_query_seconds": {
+            "direct": 0.007,
+            "sidecar": 0.033
+          },
+          "simulated_provider": "google",
+          "network": "loopback_only",
+          "provider_requests": {
+            "discovery": 1,
+            "authorize": 14,
+            "exchange": 12,
+            "jwks": 12
+          },
+          "signed_responses": 12
+        },
+        "entra": {
+          "measurement": "loopback_simulation",
+          "provider": "loopback",
+          "status": "completed",
+          "stage": "finished",
+          "elapsed_seconds": 21.765,
+          "rejected_login_callback": {
+            "foreign": {
+              "direct": "code",
+              "sidecar": "code"
+            },
+            "wrong_issuer": {
+              "direct": "code",
+              "sidecar": "code"
+            },
+            "wrong_audience": {
+              "direct": "code",
+              "sidecar": "code"
+            },
+            "provider_denied": {
+              "direct": "provider_error",
+              "sidecar": "provider_error"
+            },
+            "missing_tenant": {
+              "direct": "code",
+              "sidecar": "code"
+            }
+          },
+          "unauthenticated_rejections": 2,
+          "member_refresh_same_session": [
+            "direct",
+            "sidecar"
+          ],
+          "revocation_sync_seconds": 0.446,
+          "audited_denials": 4,
+          "unauthorized_dispatches": 0,
+          "one_shot_timeouts": 2,
+          "verified_dispatches": 18,
+          "expiry_wait_seconds": 12.26,
+          "refresh_and_query_seconds": {
+            "direct": 0.007,
+            "sidecar": 0.03
+          },
+          "simulated_provider": "entra",
+          "network": "loopback_only",
+          "provider_requests": {
+            "discovery": 1,
+            "authorize": 14,
+            "exchange": 12,
+            "jwks": 12
+          },
+          "signed_responses": 12
+        }
+      },
+      {
+        "google": {
+          "measurement": "loopback_simulation",
+          "provider": "loopback",
+          "status": "completed",
+          "stage": "finished",
+          "elapsed_seconds": 22.176,
+          "rejected_login_callback": {
+            "foreign": {
+              "direct": "code",
+              "sidecar": "code"
+            },
+            "personal": {
+              "direct": "code",
+              "sidecar": "code"
+            },
+            "wrong_issuer": {
+              "direct": "code",
+              "sidecar": "code"
+            },
+            "wrong_audience": {
+              "direct": "code",
+              "sidecar": "code"
+            },
+            "provider_denied": {
+              "direct": "provider_error",
+              "sidecar": "provider_error"
+            }
+          },
+          "unauthenticated_rejections": 2,
+          "member_refresh_same_session": [
+            "direct",
+            "sidecar"
+          ],
+          "revocation_sync_seconds": 0.459,
+          "audited_denials": 4,
+          "unauthorized_dispatches": 0,
+          "one_shot_timeouts": 2,
+          "verified_dispatches": 18,
+          "expiry_wait_seconds": 12.252,
+          "refresh_and_query_seconds": {
+            "direct": 0.009,
+            "sidecar": 0.039
+          },
+          "simulated_provider": "google",
+          "network": "loopback_only",
+          "provider_requests": {
+            "discovery": 1,
+            "authorize": 14,
+            "exchange": 12,
+            "jwks": 12
+          },
+          "signed_responses": 12
+        },
+        "entra": {
+          "measurement": "loopback_simulation",
+          "provider": "loopback",
+          "status": "completed",
+          "stage": "finished",
+          "elapsed_seconds": 21.934,
+          "rejected_login_callback": {
+            "foreign": {
+              "direct": "code",
+              "sidecar": "code"
+            },
+            "wrong_issuer": {
+              "direct": "code",
+              "sidecar": "code"
+            },
+            "wrong_audience": {
+              "direct": "code",
+              "sidecar": "code"
+            },
+            "provider_denied": {
+              "direct": "provider_error",
+              "sidecar": "provider_error"
+            },
+            "missing_tenant": {
+              "direct": "code",
+              "sidecar": "code"
+            }
+          },
+          "unauthenticated_rejections": 2,
+          "member_refresh_same_session": [
+            "direct",
+            "sidecar"
+          ],
+          "revocation_sync_seconds": 0.469,
+          "audited_denials": 4,
+          "unauthorized_dispatches": 0,
+          "one_shot_timeouts": 2,
+          "verified_dispatches": 18,
+          "expiry_wait_seconds": 12.26,
+          "refresh_and_query_seconds": {
+            "direct": 0.008,
+            "sidecar": 0.037
+          },
+          "simulated_provider": "entra",
+          "network": "loopback_only",
+          "provider_requests": {
+            "discovery": 1,
+            "authorize": 14,
+            "exchange": 12,
+            "jwks": 12
+          },
+          "signed_responses": 12
+        }
+      }
+    ],
+    "connected_guest_negative": {
+      "measurement": "loopback_simulation",
+      "provider": "loopback",
+      "status": "incomplete",
+      "stage": "setup",
+      "elapsed_seconds": 0.001,
+      "rejected_login_callback": {},
+      "failure": "invalid_input"
+    }
+  },
+  "macos_arm64": {
+    "keycloak": {
+      "measurement": "local_keycloak_browser",
+      "accounts": "synthetic",
+      "release": "0.0.1-rc.14",
+      "host": "macos_arm64",
+      "binary_sha256": {
+        "gateway": "8305be8ad9d48af9a2bb679967be3d99f0b08e4dc3510edb8bd49198970fbe13",
+        "sidecar": "e0dba2cab09571d24050481720649bf4de71f87ec4279184fbd63a3c27a0d039"
+      },
+      "keycloak": "26.8.4",
+      "runtime": "JBR 21.0.7 arm64",
+      "observations": [
+        "Disposable Keycloak realm ready",
+        "Testing Chromium 159.0.8154.113",
+        "Direct login, wrong realm rejection and guest denial passed",
+        "Both sessions denied after reload. Directory sync in 0.345 s",
+        "Two one-shot timed-out writes, single permit reuse, outage isolation and replacement passed",
+        "Verified 18 upstream calls, 4 audited denials with zero dispatch and 2 timeouts",
+        "Rejected login returned login_denied in 0.408 s with no grant and no additional upstream requests.",
+        "Explicit new login after denial succeeded."
+      ]
+    },
+    "loopback": {
+      "measurement": "loopback_simulation",
+      "provider": "loopback",
+      "status": "completed",
+      "stage": "finished",
+      "elapsed_seconds": 16.904,
+      "rejected_login_callback": {
+        "foreign": {
+          "direct": "provider_error",
+          "sidecar": "provider_error"
+        },
+        "wrong_realm": {
+          "direct": "code",
+          "sidecar": "code"
+        }
+      },
+      "unauthenticated_rejections": 2,
+      "member_refresh_same_session": [
+        "direct",
+        "sidecar"
+      ],
+      "revocation_sync_seconds": 0.225,
+      "audited_denials": 4,
+      "unauthorized_dispatches": 0,
+      "one_shot_timeouts": 2,
+      "verified_dispatches": 18,
+      "expiry_wait_seconds": 12.254,
+      "refresh_and_query_seconds": {
+        "direct": 0.005,
+        "sidecar": 0.019
+      }
+    },
+    "signed_cases": {
+      "google": 6,
+      "entra": 6
+    }
+  }
+}

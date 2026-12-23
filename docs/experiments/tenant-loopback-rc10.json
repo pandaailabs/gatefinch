@@ -1,0 +1,20 @@
+{
+  "measurement": "loopback_simulation",
+  "provider": "loopback",
+  "unauthenticated_rejections": 2,
+  "member_refresh_same_session": [
+    "direct",
+    "sidecar"
+  ],
+  "revocation_sync_seconds": 0.121,
+  "audited_denials": 4,
+  "unauthorized_dispatches": 0,
+  "one_shot_timeouts": 2,
+  "verified_dispatches": 18,
+  "rejected_login_callback": {
+    "foreign": {
+      "direct": "provider_error",
+      "sidecar": "provider_error"
+    }
+  }
+}

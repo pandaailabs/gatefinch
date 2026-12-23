@@ -1,0 +1,21 @@
+{
+  "fixture": "local_gateway_no_get_stream",
+  "initial_tools": 61,
+  "after_revocation": 60,
+  "searches_per_burst": 40,
+  "cold": {
+    "list_requests": 2,
+    "json_bytes": 9112,
+    "ms": 31.65
+  },
+  "expired": {
+    "list_requests": 2,
+    "json_bytes": 8918,
+    "ms": 35.83
+  },
+  "reload_and_denial_refresh_seconds": 0.478,
+  "unauthorized_dispatches": 0,
+  "mixed_revision_result": "catalog_unavailable",
+  "recovered_tools": 1,
+  "empty_result_reused": false
+}

@@ -1,0 +1,11 @@
+[workspace]
+resolver = "3"
+members = ["crates/gatefinch-http-client", "crates/gatefinch-core", "crates/gatefinch", "crates/gatefinch-sidecar"]
+
+[workspace.package]
+edition = "2024"
+license = "Apache-2.0"
+version = "0.0.1-rc.14"
+
+[profile.release]
+strip = "debuginfo"

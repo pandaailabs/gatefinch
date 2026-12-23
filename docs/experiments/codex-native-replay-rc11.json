@@ -1,0 +1,23 @@
+{
+  "sidecar_sha256": "93d33dac7f08df91d5c63c08a275a7fe550150871083d2ee890cc4952f54d492",
+  "gateways": {
+    "eaead7c7ccb035f03e74056c84ee8ee8b812d5625bd389c689d433f9648aab59": {
+      "tools": 200,
+      "catalog_sha256": "aaf847e50c5190e9e948c68712b66196aae2add57a271e0a598d51861da25c70",
+      "direct_and_sidecar_pairs": 200,
+      "structured_results_sha256": "5457e64f57c4f4c0fb3aeb2340a6d68f4442ad5f448c4e9bb6cfab6dd77a204c",
+      "business_calls": 155,
+      "search_calls": 82,
+      "lookup_lists": 97
+    },
+    "ea82d3b752df0ece8200f8ed765d31468843ec64ddb173d83d0c8b79a5704ecb": {
+      "tools": 200,
+      "catalog_sha256": "aaf847e50c5190e9e948c68712b66196aae2add57a271e0a598d51861da25c70",
+      "direct_and_sidecar_pairs": 200,
+      "structured_results_sha256": "5457e64f57c4f4c0fb3aeb2340a6d68f4442ad5f448c4e9bb6cfab6dd77a204c",
+      "business_calls": 155,
+      "search_calls": 82,
+      "lookup_lists": 97
+    }
+  }
+}

@@ -1,0 +1,20 @@
+--- a/crates/gatefinch-sidecar/src/tools.rs
++++ b/crates/gatefinch-sidecar/src/tools.rs
+@@ -55,11 +55,16 @@
+         "source":{"type":"string","description":"Exact source filter."},
+         "limit":{"type":"integer","minimum":1,"maximum":5,"default":5}
+     });
++    // Some inline clients turn a required-only anyOf branch into an
++    // object with empty properties. Keep each branch self-contained so
++    // constrained decoders can emit both the resource and the action.
++    let alternatives = ["query", "resource", "action"]
++        .map(|key| json!({"type":"object", "properties":fields, "required":[key]}));
+     let pair = json!({
+         "type":"array","minItems":2,"maxItems":2,
+         "description":"Two independent lookups. Use alone. Each requires query, resource or action. Returns results in input order.",
+         "items":{"type":"object","additionalProperties":false,"properties":fields,
+-            "anyOf":[{"required":["query"]},{"required":["resource"]},{"required":["action"]}]}
++            "anyOf":alternatives}
+     });
+     fields["limit"]["maximum"] = json!(10);
+     fields["name"] =

@@ -1,0 +1,22 @@
+[
+  {
+    "path": "direct",
+    "writes": 1,
+    "matching_cancellations": 1,
+    "audit_attempts": 1,
+    "same_source_read_before_ack": true,
+    "other_source_ok": true,
+    "read_before_cancel_ack": true,
+    "cancel_to_read_ms": 132.5
+  },
+  {
+    "path": "sidecar",
+    "writes": 1,
+    "matching_cancellations": 1,
+    "audit_attempts": 1,
+    "same_source_read_before_ack": true,
+    "other_source_ok": true,
+    "read_before_cancel_ack": true,
+    "cancel_to_read_ms": 134.1
+  }
+]
