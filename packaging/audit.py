@@ -18,6 +18,8 @@ SOURCES = [
     "Cargo.lock",
     "LICENSE",
     "README.md",
+    "README.zh-CN.md",
+    ".github",
     "GOAL.md",
     ".gitignore",
     ".gitattributes",
