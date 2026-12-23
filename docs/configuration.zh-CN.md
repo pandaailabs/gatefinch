@@ -152,7 +152,7 @@ Gateway 访问外部 MCP、日志后端及 OIDC 服务时，目标地址为 `loc
 cargo fmt --all -- --check
 cargo test --workspace --locked
 cargo clippy --workspace --locked --all-targets -- -D warnings
-cargo build --locked
+cargo build --locked --workspace --bins --examples
 python3 tests/remote.py
 python3 tests/timeout_recovery.py
 python3 tests/cancellation.py

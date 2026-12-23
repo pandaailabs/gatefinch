@@ -94,8 +94,8 @@ esac
         for scenario in ["cold", "warm"]:
             outcome, log = self.launch(scenario, "up")
             self.assertEqual(outcome.returncode, 7, outcome.stderr)
-            self.assertIn("directory shared with Docker", outcome.stderr)
-            self.assertNotIn("directory shared with Docker", outcome.stdout)
+            self.assertIn("Check the gateway, issues and builds service logs", outcome.stderr)
+            self.assertNotIn("Check the gateway, issues and builds service logs", outcome.stdout)
             self.assertEqual(log.count("load -i"), int(scenario == "cold"))
             self.assertIn("--no-build", log)
 

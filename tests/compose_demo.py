@@ -63,10 +63,9 @@ def check(args, base, profile, docker, override):
     flags = ["--build"]
     if args.image:
         services = {
-            name: {"platform": "linux/amd64"}
+            name: {"platform": "linux/amd64", "image": args.image}
             for name in ["gateway", "issues", "builds"]
         }
-        services["gateway"]["image"] = args.image
         json.dump({"services": services}, override)
         override.flush()
         base += ["-f", override.name]

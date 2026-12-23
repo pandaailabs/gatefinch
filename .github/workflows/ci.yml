@@ -2,7 +2,6 @@ name: CI and release
 
 on:
   pull_request:
-    branches: [main]
   push:
     branches: [main]
     tags: ['v*']
@@ -37,7 +36,7 @@ jobs:
       - run: cargo fmt --all -- --check
       - run: cargo clippy --workspace --locked --all-targets -- -D warnings
       - run: cargo test --workspace --locked
-      - run: cargo build --workspace --locked
+      - run: cargo build --workspace --locked --bins --examples
       - name: Offline checks
         run: python3 -B -m unittest discover -s tests -p 'check_*.py'
       - name: Gateway and Sidecar on loopback
@@ -74,6 +73,12 @@ jobs:
       - run: python3 -B packaging/package.py ${{ matrix.platform }}
       - name: Check installation, rollback and MCP handshakes
         run: python3 -B tests/install.py target/candidates
+      - name: Exercise the single-image demo with two isolated Compose projects
+        if: matrix.platform == 'linux-amd64'
+        run: |
+          image=$(docker compose -f compose.yaml -f examples/demo/candidate.yaml config --images gateway)
+          docker build -t "$image" -f packaging/Dockerfile target/image-context
+          python3 -B tests/onboarding.py --image
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: package-${{ matrix.platform }}

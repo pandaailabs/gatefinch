@@ -8,7 +8,7 @@ Run the main checks locally with Rust 1.91 and Python 3.12.
 cargo fmt --all -- --check
 cargo clippy --locked --workspace --all-targets -- -D warnings
 cargo test --workspace --locked
-cargo build --workspace --locked
+cargo build --workspace --locked --bins --examples
 python3 -B -m unittest discover -s tests -p 'check_*.py'
 python3 -B tests/sidecar.py
 ```

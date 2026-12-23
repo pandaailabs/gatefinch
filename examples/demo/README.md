@@ -8,16 +8,16 @@
 
 ## 在本机运行
 
-在项目根目录准备 Rust 1.91 和 Python 3.10 或更高版本。Linux 还需 pkg-config 和 OpenSSL 开发包。
+在项目根目录准备 Rust 1.91 或更高版本。Linux 还需 pkg-config 和 OpenSSL 开发包。
 
 ```sh
-cargo build --locked
-python3 examples/demo/start.py
+cargo build --locked --workspace --bins --examples
+./target/debug/examples/gatefinch-demo start
 ```
 
-保留这个终端，复制第一条输出的 `mcpServers` 配置到支持 stdio 的客户端。脚本为本次运行生成绝对路径和独立的临时会话目录。日志写到 stderr，配置 JSON 写到 stdout。按 Ctrl+C 停止进程并清理临时目录。再次运行会重新生成目录，需更新路径。
+保留这个终端，复制第一条输出的 `mcpServers` 配置到支持 stdio 的客户端。程序为本次运行生成绝对路径和独立的临时会话目录。日志写到 stderr，配置 JSON 写到 stdout。按 Ctrl+C 停止进程并清理临时目录。再次运行会重新生成目录，需更新路径。
 
-默认演示身份为开发者。也可以运行 `python3 examples/demo/start.py --account guest` 直接从访客开始。要在同一会话切换，用当前终端输出中 `--demo` 后的路径替换下方的目录，在另一终端执行命令，然后再次调用 `open_login`。
+默认演示身份为开发者。也可以运行 `./target/debug/examples/gatefinch-demo start --account guest` 直接从访客开始。要在同一会话切换，用当前终端输出中 `--demo` 后的路径替换下方的目录，在另一终端执行命令，然后再次调用 `open_login`。
 
 ```sh
 printf '%s\n' guest > "/path/to/session/account"
@@ -29,7 +29,7 @@ printf '%s\n' guest > "/path/to/session/account"
 
 推荐运行 `sh examples/demo/quickstart.sh up`。脚本按项目目录分别命名 Compose 项目，输出客户端 JSON。使用 `sh examples/demo/quickstart.sh down` 清理。[首次接入指南](quickstart.md)提供 Codex 临时命令行参数、Codex TOML、已加载的镜像及身份切换。
 
-两个示例服务的回环 `GET /ready` 只返回状态码。重启后，使用旧会话访问 `/mcp` 返回 404。新会话完成 `tools/list` 后就绪检查才能返回 204。两个 Python 示例容器通过镜像自带的 Bash 执行 [ready.sh](ready.sh)，仅请求本容器回环上的固定路径。健康检查有 2 秒总超时，读取状态行最多等 1 秒。此检查用于单网关演示，防止旧工具目录掩盖上游重启。它不会发送业务请求或重试写入。
+Gateway 和两个示例服务使用同一镜像。示例服务重启后，旧会话访问 `/mcp` 返回 404，新会话完成 `tools/list` 后，`GET /ready` 才返回 204。就绪检查不发起业务调用。
 
 ### 手动管理 Compose
 
@@ -77,6 +77,8 @@ Agent 初始只看到 5 个工具。首次使用可直接从表中的工单搜�
 
 ## 自动验证
 
+先按上文编译二进制和示例，测试脚本另需 Python 3.11 或以上。
+
 ```sh
 python3 tests/sidecar.py
 python3 tests/codex_demo.py
@@ -102,4 +104,4 @@ python3 tests/compose_demo.py --codex
 python3 tests/compose_demo.py --codex --image gatefinch:0.0.1-rc.14
 ```
 
-第一条从源码构建。第二条用于已加载的 Linux amd64 镜像，需预先拉取同平台的 python:3.12-slim-bookworm。脚本使用唯一项目名，结束时只关闭本次创建的项目。去掉 `--codex` 可以独立验证协议客户端。测试不发起模型对话。
+第一条从源码构建。第二条使用本机的 Linux amd64 镜像。去掉 `--codex` 可独立验证协议客户端。测试不发起模型对话。

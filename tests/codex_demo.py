@@ -11,7 +11,7 @@ import tempfile
 import threading
 from pathlib import Path
 
-from sidecar import DEMO, discover_pair, eventually, stop
+from sidecar import FIXTURE, discover_pair, eventually, stop
 
 
 class CodexClient:
@@ -130,7 +130,7 @@ class CodexClient:
 def run():
     with tempfile.TemporaryDirectory() as tmp, contextlib.ExitStack() as stack:
         demo = subprocess.Popen(
-            [sys.executable, DEMO / "start.py"],
+            [FIXTURE, "start"],
             stdout=subprocess.PIPE,
             stderr=subprocess.DEVNULL,
             text=True,

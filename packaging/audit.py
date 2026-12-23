@@ -145,7 +145,10 @@ def candidates():
     for name, data in files.items():
         require((DIST / name).read_bytes() == data, f"stale {name}")
     staged = {
-        "opt/gatefinch/demo.yaml": (ROOT / "examples/demo/gateway.yaml").read_bytes()
+        "opt/gatefinch/demo.yaml": (ROOT / "examples/demo/gateway.yaml").read_bytes(),
+        "usr/local/bin/gatefinch-demo": (
+            ROOT / "target" / TARGETS["linux-amd64"] / "release/examples/gatefinch-demo"
+        ).read_bytes(),
     }
     expected = {*files, IMAGE}
     for platform, target in TARGETS.items():

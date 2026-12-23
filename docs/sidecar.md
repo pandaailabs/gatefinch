@@ -153,7 +153,7 @@ aliases:
 使用 [团队模式测试说明](../examples/team/README.md) 中的 Python 环境。以下命令只需要隔离回环测试数据，签发方由本机模拟。
 
 ```sh
-cargo build --locked --workspace
+cargo build --locked --workspace --bins --examples
 python3 tests/team_sidecar.py
 python3 tests/session_recovery.py
 python3 tests/cloud_claims.py

@@ -4,7 +4,6 @@ import http.client
 import json
 import os
 import subprocess
-import sys
 import tempfile
 import tomllib
 import unittest
@@ -12,7 +11,7 @@ from pathlib import Path
 
 from http_demo import Client
 
-CHECK = Path(__file__).resolve().parents[1] / "examples/demo/quickstart.py"
+CHECK = Path(__file__).resolve().parents[1] / "target/debug/examples/gatefinch-demo"
 TOOLS = ["doctor", "status", "open_login", "search_capabilities", "run"]
 
 
@@ -41,7 +40,7 @@ def replies(subject, names):
 
 def exchange(frames):
     return subprocess.run(
-        [sys.executable, "-I", "-B", CHECK, "check"],
+        [CHECK, "check"],
         input="".join(json.dumps(frame) + "\n" for frame in frames),
         capture_output=True,
         text=True,
@@ -58,9 +57,7 @@ class Readiness(unittest.TestCase):
             previous = None
             for _ in range(2):
                 cmd = [
-                    sys.executable,
-                    "-B",
-                    CHECK.with_name("upstream.py"),
+                    CHECK,
                     "builds",
                     "--events",
                     events,
@@ -86,7 +83,7 @@ class Readiness(unittest.TestCase):
 
     def assert_status(self, port, expected):
         probe = subprocess.run(
-            ["bash", "--noprofile", "--norc", CHECK.with_name("ready.sh")],
+            [CHECK, "ready"],
             env={"GATEFINCH_DEMO_PORT": str(port), "PATH": os.environ["PATH"]},
             check=False,
             capture_output=True,
@@ -146,9 +143,6 @@ class DemoConfig(unittest.TestCase):
     def render(self, fmt, project="gatefinch-demo-587"):
         return subprocess.run(
             [
-                sys.executable,
-                "-I",
-                "-B",
                 CHECK,
                 fmt,
                 "/opt/docker cli",

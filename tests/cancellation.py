@@ -5,7 +5,6 @@ import contextlib
 import http.client
 import io
 import json
-import sys
 import tempfile
 import threading
 import time
@@ -14,21 +13,34 @@ from http.server import ThreadingHTTPServer
 from pathlib import Path
 
 from http_demo import Client, start
-from sidecar import DEMO, Sidecar, eventually, launch, stop
+from sidecar import Sidecar, eventually, launch, stop
 from team_routes import remote
-
-sys.path.insert(0, str(DEMO))
-from upstream import Handler
+from remote import Upstream
 
 
-class HeldWrite(Handler):
+class HeldWrite(Upstream):
     """Count the wire requests. Ignore cancellation until the test releases the write."""
+
+    def reply(self, code, msg=None):
+        # The Gateway closes the POST once cancellation is accepted.
+        with contextlib.suppress(BrokenPipeError, ConnectionResetError):
+            super().reply(code, msg)
 
     def do_POST(self):
         buf = self.rfile.read(int(self.headers["Content-Length"]))
         msg = json.loads(buf)
         sid = self.headers.get("Mcp-Session-Id")
         params = msg.get("params", {})
+        if msg["method"] != "initialize" and sid != "test-session":
+            return self.reply(404)
+        if msg["method"] == "tools/list":
+            tools = [
+                {"name": key, "inputSchema": {"type": "object"}}
+                for key in ("get", "slow_write")
+            ]
+            return self.reply(
+                200, {"jsonrpc": "2.0", "id": msg["id"], "result": {"tools": tools}}
+            )
         if msg["method"] == "notifications/cancelled":
             self.server.cancels.append((sid, params))
             # Withhold both responses. The transport must also free its POST worker.
@@ -42,11 +54,13 @@ class HeldWrite(Handler):
                 if not self.server.release.wait(10):
                     self.server.expired.set()
                 result = {"content": [], "structuredContent": {"stored": True}}
-                self.reply(
-                    200, {"jsonrpc": "2.0", "id": msg["id"], "result": result}, sid
-                )
+                self.reply(200, {"jsonrpc": "2.0", "id": msg["id"], "result": result})
                 self.server.finished.set()
                 return
+            result = {"content": [], "structuredContent": {"id": "extra"}}
+            return self.reply(
+                200, {"jsonrpc": "2.0", "id": msg["id"], "result": result}
+            )
         saved = self.rfile
         try:
             self.rfile = io.BytesIO(buf)
@@ -81,12 +95,6 @@ def http_write(client, request_id):
 
 def exercise(root, stack, via, binary):
     server = stack.enter_context(ThreadingHTTPServer(("127.0.0.1", 0), HeldWrite))
-    server.kind, server.probes, server.events, server.sessions = (
-        "extra",
-        True,
-        None,
-        set(),
-    )
     server.written, server.release, server.finished, server.expired = [
         threading.Event() for _ in range(4)
     ]
