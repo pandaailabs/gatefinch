@@ -41,7 +41,7 @@ jobs:
         run: python3 -B -m unittest discover -s tests -p 'check_*.py'
       - name: Gateway and Sidecar on loopback
         run: |
-          for test in remote http_demo sidecar timeout_recovery cancellation alias_reload log_search; do
+          for test in remote http_demo sidecar timeout_recovery cancellation alias_reload log_search catalog_recovery; do
             python3 -B "tests/$test.py"
           done
 
