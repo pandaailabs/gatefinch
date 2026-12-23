@@ -4,7 +4,6 @@ import contextlib
 import json
 import queue
 import subprocess
-import sys
 import tempfile
 import threading
 import time
@@ -14,6 +13,7 @@ from pathlib import Path
 from http_demo import ROOT, Client, start
 
 DEMO = ROOT / "examples/demo"
+FIXTURE = ROOT / "target/debug/examples/gatefinch-demo"
 
 
 def stop(proc):
@@ -23,7 +23,7 @@ def stop(proc):
 
 
 def launch(stack, service, events=None, probes=False):
-    cmd = [sys.executable, "-u", DEMO / "upstream.py", service]
+    cmd = [FIXTURE, service]
     if events:
         cmd.extend(["--events", events])
     if probes:
@@ -160,7 +160,9 @@ def run():
         def count(kind, tool):
             if not events.exists():
                 return 0
-            return events.read_text().splitlines().count(json.dumps([kind, tool]))
+            return [json.loads(row) for row in events.read_text().splitlines()].count(
+                [kind, tool]
+            )
 
         _, issues_port = launch(stack, "issues", events, True)
         builds, builds_port = launch(stack, "builds", events)

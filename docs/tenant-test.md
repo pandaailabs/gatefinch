@@ -7,7 +7,7 @@
 在项目根目录准备 Rust、Python 3.11 或更新版本和 uv，执行下列命令。
 
 ```sh
-cargo build --workspace --locked
+cargo build --workspace --locked --bins --examples
 uv run --no-project --with cryptography python tests/cloud_claims.py
 uv run --no-project --with cryptography python tests/tenant_login.py --output target/rehearsal.json
 ```
@@ -16,7 +16,7 @@ uv run --no-project --with cryptography python tests/tenant_login.py --output ta
 
 ## 在隔离 Linux 环境模拟两种组织登录
 
-原生 Linux 上使用干净的测试目录，按上节准备构建或把两个已核验的候选程序解到 `target/debug`。需要 Python 3.11 以上、cryptography、iproute2、util-linux 和可用的非特权用户命名空间。在项目根目录执行，输出路径需为新文件。
+原生 Linux 上使用干净的测试目录，按上节构建程序和示例。需要 Python 3.11 以上、cryptography、iproute2、util-linux 和可用的非特权用户命名空间。在项目根目录执行，输出路径需为新文件。
 
 ```sh
 python3 -B tests/organization_checks.py

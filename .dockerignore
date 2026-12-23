@@ -3,10 +3,8 @@
 !Cargo.lock
 !crates/
 !crates/*/
+crates/*/*
 !crates/*/Cargo.toml
 !crates/*/src/
-!crates/*/src/**/*.rs
-!crates/*/src/*.rs
-!examples/
-!examples/demo/
+!crates/gatefinch/examples/gatefinch-demo/*.rs
 !examples/demo/gateway.yaml

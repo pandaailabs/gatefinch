@@ -1,6 +1,9 @@
-# Shared by --image and --bundle. Never pull the unpublished candidate.
+# Use one verified local image for the Gateway and both demo services.
+x-candidate: &candidate
+  image: gatefinch:0.0.1-rc.14
+  platform: linux/amd64
+  pull_policy: never
 services:
-  gateway:
-    image: gatefinch:0.0.1-rc.14
-    platform: linux/amd64
-    pull_policy: never
+  gateway: *candidate
+  issues: *candidate
+  builds: *candidate

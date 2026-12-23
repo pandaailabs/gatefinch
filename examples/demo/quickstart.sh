@@ -56,7 +56,7 @@ compose() {
     "$docker" compose -p "$project" -f "$root/compose.yaml" "$@"
 }
 start_failed() {
-    echo "Compose startup failed. For a bind mount or missing /demo file, put this project in a directory shared with Docker and retry." >&2
+    echo "Compose startup failed. Check the gateway, issues and builds service logs." >&2
     exit "$1"
 }
 
@@ -101,7 +101,7 @@ elif [ -z "$ids" ]; then
     exit 1
 fi
 
-# Reuse the exact Python image running the demo. No Docker socket, files,
+# Reuse the running demo image. No Docker socket, files,
 # credentials or network are made available to the temporary client.
 running=$(compose ps --status running --services)
 for service in gateway issues builds; do
@@ -117,10 +117,10 @@ for service in gateway issues builds; do
     }
 done
 issues=$(compose ps -q issues)
-python_image=$("$docker" inspect --format '{{.Image}}' "$issues")
+demo_image=$("$docker" inspect --format '{{.Image}}' "$issues")
 client() {
     "$docker" run --rm -i --pull never --network none --read-only --user 65532:65532 \
-        "$python_image" python -I -B -u -c "$(cat examples/demo/quickstart.py)" "$@"
+        --entrypoint timeout "$demo_image" 30 gatefinch-demo "$@"
 }
 config() {
     client "$1" "$docker" "$endpoint" "$project" "$root/compose.yaml" </dev/null

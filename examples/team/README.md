@@ -78,6 +78,7 @@ Gateway 只有在找到有效登录事务并核对浏览器 Cookie 后，才向�
 ## 验证范围
 
 ```sh
+cargo build --locked --workspace --bins --examples
 uv run --no-project --with cryptography python tests/team.py
 uv run --no-project --with cryptography python tests/team_sidecar.py
 ```

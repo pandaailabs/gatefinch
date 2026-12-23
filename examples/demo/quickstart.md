@@ -4,13 +4,11 @@
 
 ## 1. 启动
 
-Docker 在虚拟机内运行时，把项目放在宿主机和虚拟机都能以同一绝对路径访问的共享目录。两个示例服务会只读挂载 `examples/demo/upstream.py` 和 `examples/demo/ready.sh`。如果报挂载源不存在，先在原目录执行 `sh examples/demo/quickstart.sh down`，再换到共享目录重试。
-
 ```sh
 sh examples/demo/quickstart.sh up
 ```
 
-如果已按[本地候选包说明](../../packaging/README.md#服务镜像)校验并加载同版本 Linux amd64 镜像，可改用 `sh examples/demo/quickstart.sh up --image` 跳过编译。ARM 主机需要 amd64 模拟支持。两种方式都会使用 `python:3.12-slim-bookworm` 运行示例上游，本机没有该镜像时会下载。
+如果已按[本地候选包说明](../../packaging/README.md#服务镜像)校验并加载同版本 Linux amd64 镜像，可改用 `sh examples/demo/quickstart.sh up --image` 跳过编译。ARM 主机需要 amd64 模拟支持。Gateway 和两个 Rust 示例服务使用同一镜像，无需挂载项目目录。
 
 等待终端显示 `Ready` 和一段配置。新项目会选中开发者身份。启动时先等两个示例服务分别收到有效会话的 `tools/list`，再通过 Sidecar 检查授权目录，全程不读取工单。服务重启后，重新发现工具可能需要数十秒。两套示例上游都与 Gateway 共享回环网络，无需映射端口。
 

@@ -140,7 +140,7 @@ def exercise(root, stack, binary):
     assert active.call("search_capabilities", name="extra.get")["matches"] == []
     assert proxy.pages == [False, True] * 3
     after_denial = round(time.monotonic() - started, 3)
-    assert events.read_text().splitlines() == [json.dumps(["extra", "get"])]
+    assert json.loads(events.read_text()) == ["extra", "get"]
     print(
         "Revocation verified. Waiting for natural expiry without notifications.",
         flush=True,
@@ -179,7 +179,7 @@ def exercise(root, stack, binary):
     eventually(lambda: direct.tools() == tools[:1])
     assert active.call("search_capabilities", name="extra.get")["name"] == "extra.get"
     assert proxy.pages[-3:] == [False] * 3
-    assert events.read_text().splitlines() == [json.dumps(["extra", "get"])]
+    assert json.loads(events.read_text()) == ["extra", "get"]
     return {
         "fixture": "local_gateway_no_get_stream",
         "initial_tools": 61,

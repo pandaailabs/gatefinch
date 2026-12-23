@@ -20,11 +20,8 @@ FILES = {
     **{
         f"examples/demo/{name}": f"examples/demo/{name}"
         for name in (
-            "quickstart.py",
             "quickstart.sh",
             "candidate.yaml",
-            "upstream.py",
-            "ready.sh",
         )
     },
 }

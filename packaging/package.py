@@ -151,6 +151,10 @@ def package(platform):
             for name in ("gatefinch", "gatefinch-sidecar"):
                 (stage / name).write_bytes(files[f"bin/{name}"])
                 (stage / name).chmod(0o755)
+            demo = (path.parent / "examples/gatefinch-demo").read_bytes()
+            validate(demo, platform, version)
+            (stage / "gatefinch-demo").write_bytes(demo)
+            (stage / "gatefinch-demo").chmod(0o755)
             for name in ("LICENSE", "THIRD-PARTY.txt"):
                 (stage / name).write_bytes(files[name])
             (stage / "demo.yaml").write_bytes(

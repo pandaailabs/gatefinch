@@ -4,15 +4,13 @@
 
 ## 1. 启动
 
-如果使用 Docker Desktop 或其他本地虚拟机，请解压到 Docker 能以同一绝对路径读取的共享目录。示例服务需要挂载两个只读文件。若出现 `bind source path does not exist` 或找不到 `/demo` 下文件的错误，先在原目录执行 `sh demo.sh down`，再把完整的试用包解压到共享目录重试。
-
 使用 Codex CLI 时在终端执行一条命令。
 
 ```sh
 sh demo.sh codex
 ```
 
-脚本校验文件，按需导入包内的 Gateway 镜像并启动两个示例服务。Gateway 和 Sidecar 是 Rust 程序。模拟工单、构建和演示检查在容器中使用 Python，本机无需安装 Python。若缺少 `python:3.12-slim-bookworm`，Docker 会联网下载。下载失败时可先在同一本机引擎准备这个镜像，再重新启动。
+脚本校验文件，按需导入镜像，启动 Gateway 和两个 Rust 示例服务。演示使用同一个本地镜像，无需联网下载或挂载宿主机目录。
 
 看到 `Ready` 后 Codex 会以只读模式打开，临时添加本项目的演示工具。不会写入 Codex 配置，客户端已有配置仍可能生效。重启过示例服务时，请等待网关重新发现工具。
 

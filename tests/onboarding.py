@@ -106,7 +106,12 @@ def verify_stack(base):
         assert container["Config"]["User"] == "65532:65532"
         services[service] = container
     assert set(services) == {"gateway", "builds", "issues"}
+    assert len({item["Image"] for item in services.values()}) == 1
+    assert not any(
+        m["Type"] == "bind" for item in services.values() for m in item["Mounts"]
+    )
     for fixture in ("builds", "issues"):
+        assert services[fixture]["Config"]["Entrypoint"] == ["gatefinch-demo"]
         network = services[fixture]["HostConfig"]["NetworkMode"]
         assert network == "container:" + services["gateway"]["Id"]
 

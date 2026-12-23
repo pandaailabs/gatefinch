@@ -5,7 +5,7 @@ cd "$(dirname "$0")/.."
 target=${1:-$(rustc -vV | awk '/^host:/ {print $2}')}
 case "$target" in
   aarch64-apple-darwin) set -- -p gatefinch-sidecar ;;
-  x86_64-unknown-linux-gnu) set -- --workspace ;;
+  x86_64-unknown-linux-gnu) set -- --workspace --bins --examples ;;
   *) echo "unsupported candidate target" >&2; exit 2 ;;
 esac
 sep=$(printf '\037')
